@@ -197,6 +197,10 @@ blockquote{border:1px solid var(--line);border-radius:var(--r);padding:28px 28px
 blockquote p{font-size:1.08rem}
 blockquote footer{margin-top:auto;font-weight:600}
 blockquote footer span{display:block;font-weight:400;color:var(--muted);font-size:.96rem}
+.quotes.more{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+.quotes.more .wide{grid-column:span 2}
+.quotes.more blockquote p{font-size:1rem}
+@media (max-width:820px){.quotes.more{grid-template-columns:minmax(0,1fr)}.quotes.more .wide{grid-column:auto}.quotes.more{gap:12px;margin-top:12px}.quotes.more blockquote{padding:16px 18px;gap:8px}.quotes.more footer span{display:inline;margin-left:6px}}
 .revcta{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;margin-top:24px}
 .stars{color:#E8A317;font-size:1.25rem;letter-spacing:.12em;line-height:1}
 .revcta p{color:var(--ink-2);margin-top:6px;max-width:56ch}

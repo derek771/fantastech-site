@@ -91,6 +91,10 @@ button:hover{border-color:var(--ink)}
 #peek{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;z-index:5;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:16px;background:#12161c;color:#fff;font-weight:600;line-height:1.25;text-decoration:none;box-shadow:0 10px 30px rgba(18,22,28,.35)}
 #peek.stop{background:var(--stop)}#peek b{flex:none;background:#fff;color:#12161c;border-radius:10px;padding:8px 12px;font-size:15px}}
 @media(max-width:620px){header{gap:8px 12px}header img{height:32px}h1{font-size:18px;flex-basis:96px}header button,header .btn{padding-left:14px;padding-right:14px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles label:nth-child(n+13){grid-column:auto}.tiles span{min-height:92px}.opts:not(.tiles) label:nth-child(3):last-child{grid-column:1/-1}}
+/*Big monitors: two questions side by side, so the whole call fits with little scrolling.*/
+@media(min-width:1540px){header{padding-left:24px;padding-left:max(24px,calc(50vw - 900px));padding-right:24px;padding-right:max(24px,calc(50vw - 900px))}main{max-width:1848px;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}form{grid-template-columns:repeat(2,minmax(0,1fr))}[data-show=biz],[data-show=power],[data-show=feeds]{grid-column:1/-1}.opts,.row{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}[data-show=power] .tip{max-width:none}[data-show=feeds] .tiles{grid-template-columns:repeat(7,minmax(0,1fr))}[data-show=feeds] .tiles label{grid-column:auto}[data-show=place] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}[data-show=place] .tiles span{flex-direction:row;align-items:center;justify-content:flex-start;min-height:60px;padding:10px 14px}}
+/*Laptops and other short screens: less air, same words, nothing you tap under 44px.*/
+@media(min-width:901px) and (max-height:960px){header{padding-top:8px;padding-bottom:8px}header img{height:38px}main{padding-top:16px;gap:18px}form{gap:10px}fieldset{padding:14px 20px 16px}legend{font-size:18px;margin-bottom:9px}.tip{margin:-4px 0 10px}.opts{gap:8px}.opts span{min-height:46px;padding:8px 13px}.tiles span{min-height:78px;padding:10px 12px;gap:6px}.tiles svg{width:25px;height:25px}[data-show=place] .tiles span{min-height:52px}input[type=text],input[type=tel],input[type=number],select{min-height:46px;margin-top:4px}#ans{top:16px;max-height:calc(100vh - 32px)}#top{padding:20px 24px}#more{padding:20px 24px 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{header button,.acts,#peek,form{display:none!important}main{display:block}#ans{position:static;max-height:none;box-shadow:none}}
 </style>
@@ -610,6 +614,12 @@ function draw(){
 f.addEventListener('input',draw);f.addEventListener('change',draw);f.addEventListener('submit',e=>e.preventDefault());
 $('clear').onclick=()=>{f.reset();draw();scrollTo(0,0);$('who').focus()};
 draw();
+// A mouse or finger pick brings the next question into view. Keys do not move the page.
+let byHand=false;['mousedown','touchstart'].forEach(k=>f.addEventListener(k,()=>{byHand=true},{passive:true}));f.addEventListener('keydown',()=>{byHand=false});
+const nextQ=t=>{if(!byHand||t.type!=='radio')return;let n=t.closest('fieldset').nextElementSibling;while(n&&n.hidden)n=n.nextElementSibling;if(!n)return;
+ const r=n.getBoundingClientRect(),y=Math.min(r.bottom-innerHeight+($('peek').offsetHeight?$('peek').offsetHeight+24:16),r.top-12);if(y<=4)return;
+ if('scrollBehavior' in document.documentElement.style&&!matchMedia('(prefers-reduced-motion:reduce)').matches)scrollBy({top:y,behavior:'smooth'});else scrollBy(0,y)};
+f.addEventListener('change',e=>setTimeout(nextQ,0,e.target));
 // phones: a bar at the bottom shows the answer until the answer itself is on the screen
 if('IntersectionObserver' in self)new IntersectionObserver(([e])=>{$('peek').style.visibility=e.isIntersecting?'hidden':'visible'},{rootMargin:'0px 0px -90px'}).observe($('ans'));
 }

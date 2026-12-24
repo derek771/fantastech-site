@@ -10,6 +10,18 @@
     <image:image><image:loc>https://fantastechenergy.com/img/work-farm.webp</image:loc><image:title>Roof-mounted solar on two barns</image:title></image:image>
   </url>
   <url>
+    <loc>https://fantastechenergy.com/dealers.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    </url>
+  <url>
+    <loc>https://fantastechenergy.com/off-grid-solar.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    </url>
+  <url>
     <loc>https://fantastechenergy.com/solar-inverters.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>

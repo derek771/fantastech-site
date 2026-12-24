@@ -323,3 +323,4 @@ footer.site .legal{margin-top:40px;padding-top:22px;border-top:1px solid #2B323C
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{header.top nav,.menubtn,.lines,.callbox,form{display:none!important}}
+@media (min-width:900px){.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}}

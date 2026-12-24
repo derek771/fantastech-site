@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wire and breaker calculator | Fantastech Energy</title>
+<meta name="description" content="Wire, breaker and fuse sizes for installers: voltage drop, ground wire and conduit fill for house, farm, battery and solar runs.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12161C">
+<link rel="canonical" href="https://fantastechenergy.com/wire-calculator.html">
+<link rel="manifest" href="/wire-calculator.webmanifest">
+<link rel="icon" href="/img/wire-calculator-192.png">
+<link rel="apple-touch-icon" href="/img/wire-calculator-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:light-dark(#ffffff,#161412);--ink:light-dark(#1b1a18,#f3efe9);--soft:light-dark(#5b5650,#b7afa5);--line:light-dark(#cfc8bf,#4a443d);--field:light-dark(#ffffff,#221f1b);--cu:#12161c;--cu2:light-dark(#da0026,#da0026);--on:light-dark(#fdebee,#fdebee);--bench:#dbe2e6;--ok:light-dark(#1d6b3a,#7fd19b);--bad:light-dark(#a3191f,#ff9b95)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,legend,.big{font-family:Archivo,Arial,sans-serif;font-weight:700;line-height:1.08}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px) 14px;border-bottom:3px solid var(--cu)}
+h1{font-size:clamp(24px,3.6vw,34px);margin:0;flex:1 1 260px}
+header img{display:block;height:52px;width:auto}
+header{justify-content:flex-start}
+.hd{display:flex;flex-wrap:wrap;gap:10px}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);max-width:1240px;margin:auto}
+form{padding:8px max(3vw,16px) 40px max(4vw,16px)}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:18px 0}
+legend{font-size:23px;padding:0;float:left;width:100%;margin-bottom:4px}legend+*{clear:both}
+.tip{color:var(--soft);font-size:15px;margin:0 0 10px;max-width:62ch}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--field);cursor:pointer;font-weight:600;line-height:1.2}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts label:has(:checked){background:var(--on);border-color:var(--cu2);box-shadow:inset 0 0 0 1px var(--cu2)}
+.opts label:has(:focus-visible),button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cu2);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.row label{display:block;font-weight:600;font-size:15px}
+input[type=text],input[type=tel],input[type=number],select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;font:400 16px Archivo,Arial,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:6px}
+button{min-height:44px;padding:8px 18px;border:1.5px solid var(--cu2);border-radius:6px;background:none;color:var(--ink);font:600 16px Archivo,Arial,sans-serif;cursor:pointer}
+#ans{align-self:start;position:sticky;top:0;max-height:100vh;overflow:auto;border-left:1px solid var(--line)}
+#top{background:var(--cu);color:#fff;padding:22px 24px 20px}
+#top.stop{background:#b0001f}
+#top p{margin:6px 0 0;max-width:60ch}
+.big{font-size:clamp(25px,3.3vw,34px);margin:0}
+.qty{font-size:20px;font-weight:600}
+#top .brk{display:inline-block;background:#fff;color:#1b1a18;font-weight:600;font-size:18px;border-radius:6px;padding:6px 12px;margin-top:12px}
+#top a{color:#fff;font-weight:600}
+#top .warn{background:#fff;color:#7a1016;border-radius:6px;padding:8px 12px;margin-top:12px}
+#pic{background:var(--bench);color:#1b1a18;padding:14px 18px 10px}
+#pic svg{display:block;width:100%;height:auto;max-height:210px}
+#pic p{margin:4px 0 0;font-size:14px;color:#33383b}
+#more{padding:16px 24px 28px}
+#more h2{font-size:22px;margin:20px 0 6px}#more h2:first-child{margin-top:0}
+#more ul{list-style:none;margin:0;padding:0}
+#more li{padding:7px 0;position:relative;border-bottom:1px solid var(--line)}
+#more li:has(svg){padding-left:26px}#more li svg{position:absolute;left:0;top:11px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.bar{display:grid;grid-template-columns:92px 1fr 58px;gap:10px;align-items:center;font-size:15px;padding:3px 0}
+.bar i{display:block;height:14px;background:var(--line);border-radius:2px;position:relative}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:2px}
+.bar.on{font-weight:600}.bar.on b{background:var(--cu2)}
+.bar span:last-child{text-align:right}
+.say{border:1.5px solid var(--cu2);border-radius:6px;padding:12px 14px;margin:0}
+.mail{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:6px;background:var(--cu2);color:#fff;font-weight:600;text-decoration:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#sent{align-self:center;color:var(--ok);font-weight:600}
+#more .foot{color:var(--soft);font-size:14px;margin:18px 0 0}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#ans{position:static;max-height:none;border-left:0;border-top:3px solid var(--cu)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><a href="/dealers.html" aria-label="Fantastech Energy dealers"><img src="/img/logo-bar.png" width="559" height="226" alt="Fantastech Energy Solutions"></a><h1>Wire and breaker calculator</h1><button type="button" id="clear">Start over</button></header>
+<main>
+<form id="f" autocomplete="off">
+<fieldset><legend>Your job</legend>
+<div class="row"><label>Company<input type="text" id="who" autocomplete="organization"></label><label>Phone<input type="tel" id="phone" autocomplete="tel"></label><label>Job name<input type="text" id="town"></label></div></fieldset>
+
+<fieldset><legend>Where is the job?</legend>
+<div class="opts"><label><input type="radio" name="job" id="job-home" value="home">House, farm or home shop</label><label><input type="radio" name="job" id="job-biz" value="biz">Business or commercial</label></div></fieldset>
+
+<fieldset data-show="biz" hidden><legend>What do you know so far?</legend>
+<p class="tip">Fill in what you have, then email it to us or call 574-218-1973.</p>
+<div class="row"><label>Volts and phase<input type="text" id="bz-volts" placeholder="208, 277 or 480 V, 1 or 3 phase"></label><label>Breaker or amps<input type="text" id="bz-amps"></label><label>Feet, one way<input type="text" id="bz-feet"></label><label>Buried, in walls or in pipe? Pipe size?<input type="text" id="bz-run"></label><label>Needed by<input type="text" id="bz-when"></label></div></fieldset>
+
+<fieldset data-show="power" hidden><legend>What kind of power is it?</legend>
+<p class="tip">AC runs normal plugs, lights and appliances. It comes from an inverter, a generator or the power company. DC comes straight off a battery or solar panels, before the inverter.</p>
+<div class="opts"><label><input type="radio" name="power" id="power-ac" value="ac">AC, after the inverter</label><label><input type="radio" name="power" id="power-dcb" value="dcb">DC, from batteries</label><label><input type="radio" name="power" id="power-dcs" value="dcs">DC, from solar panels</label></div></fieldset>
+
+<fieldset data-show="feeds" hidden><legend>What does the wire feed?</legend>
+<div class="opts"><label><input type="radio" name="feeds" id="feeds-panel" value="panel">Breaker panel in a shop, barn or addition</label><label><input type="radio" name="feeds" id="feeds-house" value="house">A whole house, every circuit in it</label><label><input type="radio" name="feeds" id="feeds-plugs" value="plugs">Lights and plugs</label><label><input type="radio" name="feeds" id="feeds-range" value="range">Electric range</label><label><input type="radio" name="feeds" id="feeds-dryer" value="dryer">Electric dryer</label><label><input type="radio" name="feeds" id="feeds-heater" value="heater">Water heater</label><label><input type="radio" name="feeds" id="feeds-pump" value="pump">Well pump</label><label><input type="radio" name="feeds" id="feeds-welder" value="welder">Welder</label><label><input type="radio" name="feeds" id="feeds-gen" value="gen">Generator, to the house or inverter</label><label><input type="radio" name="feeds" id="feeds-rv30" value="rv30">Camper, 30 amp plug</label><label><input type="radio" name="feeds" id="feeds-rv50" value="rv50">Camper, 50 amp plug</label><label><input type="radio" name="feeds" id="feeds-tub" value="tub">Hot tub or pool</label><label><input type="radio" name="feeds" id="feeds-meter" value="meter">Straight from the meter, no breaker ahead of it</label><label><input type="radio" name="feeds" id="feeds-other" value="other">Something else</label></div></fieldset>
+
+<fieldset data-show="box" hidden><legend>Is this wire past the pump control box?</legend>
+<p class="tip">Some well pumps have a gray control box on the wall. Yes only when this wire runs from that box to the pump.</p>
+<div class="opts"><label><input type="radio" name="box" id="box-n" value="n">No box, or before the box</label><label><input type="radio" name="box" id="box-y" value="y">Yes, box to pump</label></div></fieldset>
+
+<fieldset data-show="volts" hidden><legend>What volts?</legend>
+<p class="tip">One slot in the breaker box is 120 V. A double breaker is 240 V. 110 and 220 are the same thing.</p>
+<div class="opts"><label><input type="radio" name="volts" id="volts-120" value="120">120 V</label><label><input type="radio" name="volts" id="volts-240" value="240">240 V</label><label><input type="radio" name="volts" id="volts-big" value="big">208, 277, 480 V or 3-phase</label></div></fieldset>
+
+<fieldset data-show="neutral" hidden><legend>Does it need 120 V too?</legend>
+<p class="tip">Yes when anything on it plugs into a normal outlet or has a light or clock.</p>
+<div class="opts"><label><input type="radio" name="neutral" id="neutral-y" value="y">Yes, 120 and 240 V</label><label><input type="radio" name="neutral" id="neutral-n" value="n">No, only 240 V</label></div></fieldset>
+
+<fieldset data-show="dcuse" hidden><legend>What does the battery wire feed?</legend>
+<div class="opts"><label><input type="radio" name="dcuse" id="dcuse-inv" value="inv">The inverter</label><label><input type="radio" name="dcuse" id="dcuse-load" value="load">Lights, freezer, pump or other DC load</label></div></fieldset>
+
+<fieldset data-show="dcv" hidden><legend>What battery volts?</legend>
+<div class="opts"><label><input type="radio" name="dcv" id="dcv-12" value="12">12 V</label><label><input type="radio" name="dcv" id="dcv-24" value="24">24 V</label><label><input type="radio" name="dcv" id="dcv-48" value="48">48 V</label></div></fieldset>
+
+<fieldset data-show="pv" hidden><legend>How are the panels hooked up?</legend>
+<p class="tip">A string is panels plugged one into the next. The numbers start on our 620 W Boviet. For another panel, type the numbers off its label.</p>
+<div class="row"><label>Panels in each string<input type="number" id="pv-n" min="1" max="30" inputmode="numeric"></label><label>How many strings?<input type="number" id="pv-s" min="1" max="40" inputmode="numeric"></label>
+<label>Strings tied together at the panels<select id="pv-tied"><option value="">Pick one</option><option value="1">No, each has its own pair</option><option value="2">2 tied together</option><option value="3">3 or more</option></select></label>
+<label>Panel Vmp (volts)<input type="number" id="pv-vmp" step="0.01" value="41.54" inputmode="decimal"></label><label>Panel Imp (amps)<input type="number" id="pv-imp" step="0.01" value="14.93" inputmode="decimal"></label><label>Panel Isc (amps)<input type="number" id="pv-isc" step="0.01" value="15.94" inputmode="decimal"></label></div></fieldset>
+
+<fieldset data-show="load" hidden><legend>How many amps?</legend>
+<p class="tip">Breaker already there? Pick its size. No breaker yet? Leave it on "Pick it for me" and type the amps or watts off the label. Knowing both can save money on a long run.</p>
+<div class="row"><label>Breaker or fuse size<select id="breaker"><option value="">Pick it for me</option><option>15</option><option>20</option><option>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option><option>110</option><option>125</option><option>150</option><option>175</option><option>200</option><option value="225">More than 200</option></select></label>
+<label>Real amps, if known<input type="number" id="amps" min="0" step="0.1" inputmode="decimal"></label><label>Or watts, if known<input type="number" id="watts" min="0" step="1" inputmode="numeric"></label></div></fieldset>
+
+<fieldset data-show="ft" hidden><legend>How many feet, one way?</legend>
+<p class="tip">Measure the way the wire runs: down the wall, through the trench and up the other side. Not there and back.</p>
+<div class="row"><label>Feet<input type="number" id="ft" min="1" max="5000" inputmode="numeric"></label></div></fieldset>
+
+<fieldset data-show="place" hidden><legend>Where will it run?</legend>
+<div class="opts"><label><input type="radio" name="place" id="place-bury" value="bury">Straight in the ground, no pipe</label><label><input type="radio" name="place" id="place-wall" value="wall">Inside walls</label><label><input type="radio" name="place" id="place-pipe" value="pipe">In conduit (pipe)</label><label data-only="dc"><input type="radio" name="place" id="place-open" value="open">Open: battery room or solar rack</label><label><input type="radio" name="place" id="place-other" value="other">In the air or something else</label></div></fieldset>
+
+<fieldset data-show="damp" hidden><legend>Are the walls dry?</legend>
+<div class="opts"><label><input type="radio" name="damp" id="damp-n" value="n">Dry</label><label><input type="radio" name="damp" id="damp-y" value="y">Damp, or a barn with animals</label></div></fieldset>
+
+<fieldset data-show="have" hidden><legend>Is the pipe in already?</legend>
+<div class="opts"><label><input type="radio" name="have" id="have-y" value="y">Yes</label><label><input type="radio" name="have" id="have-n" value="n">Not yet</label></div></fieldset>
+
+<fieldset data-show="pipe" hidden><legend>What pipe is it?</legend>
+<div class="row"><label>Pipe size (inside)<select id="psize"><option value="">Pick a size</option><option>1/2</option><option>3/4</option><option>1</option><option>1-1/4</option><option>1-1/2</option><option>2</option><option>2-1/2</option><option>3</option><option>3-1/2</option><option>4</option></select></label>
+<label>Kind<select id="ptype"><option value="pvc80">Not sure</option><option value="pvc40">Gray PVC, schedule 40</option><option value="pvc80s">Gray PVC, schedule 80 (thick)</option><option value="emt">Thin metal (EMT)</option><option value="water">Black or white water pipe</option></select></label>
+<label>Wires in it now?<select id="pfull"><option value="">Pick one</option><option value="n">Empty</option><option value="y">Has wires in it</option></select></label></div></fieldset>
+
+<fieldset data-show="limit" hidden><legend>Voltage drop limit</legend>
+<p class="tip">3% is a good goal. Many inspectors look for it.</p>
+<div class="row"><label>Limit<select id="limit"><option value="2">2%</option><option value="3" selected>3%</option><option value="5">5%</option></select></label></div></fieldset>
+</form>
+
+<section id="ans" aria-label="Answer">
+<div id="top" aria-live="polite" aria-atomic="true"></div>
+<div id="pic"></div>
+<div id="more"></div>
+</section>
+</main>
+
+<script id="engine">
+/* Wire, breaker and fuse sizes from the national code tables. */
+var WIRE = (function () {
+  var T = [
+    ['14', 4110, 3.14, 5.17, 15, 20, 0, .0097, .0139], ['12', 6530, 1.98, 3.25, 20, 25, 20, .0133, .0181],
+    ['10', 10380, 1.24, 2.04, 30, 35, 30, .0211, .0243], ['8', 16510, .778, 1.28, 40, 50, 40, .0366, .0437],
+    ['6', 26240, .491, .808, 55, 65, 50, .0507, .0590], ['4', 41740, .308, .508, 70, 85, 65, .0824, .0814],
+    ['3', 52620, .245, .403, 85, 100, 75, .0973, .0962], ['2', 66360, .194, .319, 95, 115, 90, .1158, .1146],
+    ['1', 83690, .154, .253, 110, 130, 100, .1562, .1534], ['1/0', 105600, .122, .201, 125, 150, 120, .1855, .1825],
+    ['2/0', 133100, .0967, .159, 145, 175, 135, .2223, .2190], ['3/0', 167800, .0766, .126, 165, 200, 155, .2679, .2642],
+    ['4/0', 211600, .0608, .100, 195, 230, 180, .3237, .3197], ['250', 250000, .0515, .0847, 215, 255, 205, .3970, .3904],
+    ['300', 300000, .0429, .0707, 240, 285, 230, .4608, .4536], ['350', 350000, .0367, .0605, 260, 310, 250, .5242, .5166]];
+  var IX = {}; T.forEach(function (r, i) { IX[r[0]] = i; });
+  var CAP = { cu: { '14': 15, '12': 20, '10': 30 }, al: { '12': 15, '10': 25 } };
+  var STD = [15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400];
+  var AC_BRK = [15, 20, 30, 40, 50, 60, 70, 80, 90, 100, 125, 150, 200], DC_BRK = [15, 20, 25, 30, 40, 50, 60, 80, 100, 125, 150], PV_SW = [25, 32, 40, 50];
+  var HOUSE = { 100: ['4', '2'], 110: ['3', '1'], 125: ['2', '1/0'], 150: ['1', '2/0'], 175: ['1/0', '3/0'], 200: ['2/0', '4/0'] };
+  var EGC = [[15, '14', '12'], [20, '12', '10'], [60, '10', '8'], [100, '8', '6'], [200, '6', '4']];
+  var SZ = ['1/2', '3/4', '1', '1-1/4', '1-1/2', '2', '2-1/2', '3', '3-1/2', '4'];
+  var PIPE = { emt: [.304, .533, .864, 1.496, 2.036, 3.356, 5.858, 8.846, 11.545, 14.753], pvc40: [.285, .508, .832, 1.453, 1.986, 3.291, 4.695, 7.268, 9.737, 12.554], pvc80: [.217, .409, .688, 1.237, 1.711, 2.874, 4.119, 6.442, 8.688, 11.258] };
+  var XL = .05;
+  var PVOHM = { '10': .999, '8': .628 };
+  var NM = [['14', 2, '14', '14/2 NM-B', '', 1], ['14', 3, '14', '14/3 NM-B', '', 1], ['12', 2, '12', '12/2 NM-B', '', 1], ['10', 2, '10', '10/2 NM-B', '', 1], ['10', 3, '10', '10/3 NM-B', '', 1], ['8', 2, '10', '8/2 NM-B', '', 0], ['8', 3, '10', '8/3 NM-B', '', 1], ['6', 2, '10', '6/2 NM-B', '', 1], ['6', 3, '10', '6/3 NM-B', '', 1]];
+  var UF = [['10', 2, '10', '10/2 UF-B', '', 1], ['10', 3, '10', '10/3 UF-B', '', 0], ['8', 3, '10', '8/3 UF-B', '', 1], ['6', 3, '10', '6/3 UF-B', '', 0]];
+  var URD = [['4', 2, '4', '4-4-4 URD (Vassar)', '', 0], ['4', 3, '4', '4-4-4-4 URD (Tulsa)', '', 1], ['2', 2, '2', '2-2-2 URD (Ramapo)', '', 0], ['2', 3, '4', '2-2-2-4 URD (Dyke)', '', 1], ['1/0', 2, '2', '1/0-1/0-2 URD', '', 0], ['1/0', 3, '2', '1/0-1/0-1/0-2 URD (Notre Dame)', '', 0], ['2/0', 3, '1', '2/0-2/0-2/0-1 URD (Syracuse)', '', 0], ['4/0', 3, '2/0', '4/0-4/0-4/0-2/0 URD (Wake Forest)', '', 0]];
+  var SER = [['8', 3, '8', '8-8-8-8 SER', '', 1], ['2', 3, '4', '2-2-2-4 SER', '', 1]];
+  var BATT = [['6', ''], ['4', ''], ['2', ''], ['1/0', ''], ['2/0', ''], ['4/0', '']];
+  var THHN = ['14', '12', '10', '8', '6', '4', '3', '2', '1', '1/0', '2/0', '3/0', '4/0', '250', '350'];
+  var XHHW = ['4', '3', '1/0', '2/0', '4/0'];
+  function cables(list, fam, metal, temp) { return list.map(function (c) { return { hot: c[0], n: c[1], g: c[2], name: c[3], ref: c[4], first: !!c[5], fam: fam, metal: metal, temp: temp, gw: c[2] }; }); }
+
+  function num(v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : null; }
+  function pc(d, lim) { return (Math.abs(d - lim) < .05 && d !== lim ? d.toFixed(2) : r1(d)) + '%'; }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function row(s) { return T[IX[s]]; }
+  function lab(s) { return +s >= 250 ? s + ' kcmil' : s + ' AWG'; }
+  function upTo(list, x) { for (var i = 0; i < list.length; i++) if (list[i] >= x - 1e-9) return list[i]; return null; }
+  function topBrk(L) { return L <= 13.3 ? 20 : nextStd(L * 1.5); }
+  function pickBrk(L, ac) { var b = upTo(ac ? AC_BRK : DC_BRK, L * 1.25); return b && b > topBrk(L) ? nextStd(L * 1.25) : b; }
+  function nextStd(a) { for (var i = 0; i < STD.length; i++) if (STD[i] >= a - 1e-9) return STD[i]; return 999; }
+  function amps(s, metal, temp) { var t = row(s), a = metal === 'al' ? t[6] : temp === 60 ? t[4] : t[5], c = CAP[metal][s]; return c ? Math.min(a, c) : a; }
+  var AL60 = { '12': 15, '10': 25, '8': 35, '6': 40, '4': 55, '3': 65, '2': 75, '1': 85, '1/0': 100, '2/0': 115, '3/0': 130, '4/0': 150, '250': 170, '300': 195, '350': 210 };
+  function amps60(s, metal) { return metal === 'al' ? AL60[s] : row(s)[4]; }
+  function ampCheck(s, metal, temp, c) {
+    var a = amps(s, metal, temp), h = c.house && temp === 75 && HOUSE[c.B];
+    if (a >= c.B) return { ok: true, a: a, how: 'full' };
+    if (h && IX[s] >= IX[h[metal === 'al' ? 1 : 0]]) return { ok: true, a: a, how: 'house' };
+    if (c.L && !CAP[metal][s] && a >= c.L * 1.25 && nextStd(a) === c.B) return { ok: true, a: a, how: 'next' };
+    return { ok: false, a: a };
+  }
+  function ohms(s, metal, ac) { var r = row(s)[metal === 'al' ? 3 : 2]; return ac ? Math.max(r, .85 * r + .527 * XL) : r; }
+  function drop(s, metal, c) { return Math.round(2 * c.ft / 1000 * ohms(s, metal, c.ac) * c.I / c.V * 1e8) / 1e6; }
+  function maxAmps(s, metal, c) { return Math.floor(c.limit / 100 * c.V / (2 * c.ft / 1000 * ohms(s, metal, c.ac)) * 10) / 10; }
+  function firstAmp(metal, temp, c) { for (var i = 0; i < T.length; i++) if (T[i][metal === 'al' ? 6 : 5] && ampCheck(T[i][0], metal, temp, c).ok) return i; return T.length - 1; }
+  function groundCm(hot, metal, temp, gMetal, c) {
+    var e = EGC.filter(function (x) { return x[0] >= c.B; })[0] || EGC[EGC.length - 1], base = row(e[gMetal === 'al' ? 2 : 1])[1], m = firstAmp(metal, temp, c);
+    return Math.min(base * Math.max(1, row(hot)[1] / T[m][1]), Math.max(row(hot)[1], base));
+  }
+  function groundSize(hot, metal, temp, c) { var need = groundCm(hot, metal, temp, 'cu', c); for (var i = 0; i < T.length; i++) if (T[i][1] >= need * .995) return T[i][0]; return hot; }
+
+  function tryCable(list, c) {
+    var res = { pick: null, short: null, rows: [], near: null, load: null };
+    list.filter(function (x) { return x.n >= c.n; }).sort(function (a, b) { return IX[a.hot] - IX[b.hot] || (a.fam === 'URD' ? b.first - a.first : 0) || a.n - b.n; }).forEach(function (x) {
+      var a = ampCheck(x.hot, x.metal, x.temp, c), d = drop(x.hot, x.metal, c);
+      var g = x.fam === 'URD' && x.n > c.n ? x.hot : x.g, gok = c.dc || row(g)[1] >= groundCm(x.hot, x.metal, x.temp, x.metal, c) * .995;
+      if (!res.rows.some(function (r) { return r.s === x.hot; })) res.rows.push({ s: x.hot, d: d, amp: a.ok });
+      var y = Object.assign({}, x, { amp: a, drop: d, gok: gok });
+      if (a.ok && gok && d > c.limit && d <= c.limit + 1 && !(res.near && res.near.hot === y.hot)) res.near = y;
+      loadOnly(res, y, c, gok);
+      if (a.ok && d <= c.limit) { if (gok && !res.pick) res.pick = y; if (!gok && !res.short) res.short = y; }
+      if (x.fam !== 'URD' && res.pick && !res.pick.other && y !== res.pick && y.hot === res.pick.hot && gok && a.ok) res.pick.other = y;
+    });
+    return res;
+  }
+  function loadOnly(res, y, c, good) {
+    if (y.amp.ok || c.L || c.dc || !good || CAP[y.metal][y.hot] || nextStd(y.amp.a) !== c.B) return;
+    var most = Math.min(y.amp.a / 1.25, maxAmps(y.hot, y.metal, c));
+    if (most >= c.B * .4 && !res.load) res.load = Object.assign({ most: Math.floor(most) }, y);
+  }
+  function trySingles(sizes, metal, c, pipe) {
+    var res = { pick: null, rows: [], near: null, tight: null, load: null };
+    sizes.forEach(function (s) {
+      var a = ampCheck(s, metal, 75, c), d = drop(s, metal, c), g = c.dc ? null : groundSize(s, metal, 75, c);
+      var area = c.n * row(s)[metal === 'al' ? 8 : 7] + (g ? row(g)[7] : 0), count = c.n + (g ? 1 : 0);
+      var y = { hot: s, metal: metal, temp: 75, fam: metal === 'al' ? 'XHHW' : 'THHN', n: c.n, g: g, amp: a, drop: d, area: area, count: count, fit: fit(area, count, pipe), need: smallest(area, count, pipe && pipe.type || 'pvc40') };
+      res.rows.push({ s: s, d: d, amp: a.ok });
+      if (a.ok && y.fit.ok && d > c.limit && d <= c.limit + 1) res.near = y;
+      loadOnly(res, y, c, y.fit.ok);
+      if (a.ok && d <= c.limit) { if (y.fit.ok) { if (!res.pick) res.pick = y; } else if (!res.tight) res.tight = y; }
+    });
+    return res;
+  }
+  function pctFor(n) { return n === 1 ? .53 : n === 2 ? .31 : .40; }
+  function fit(area, count, pipe) { if (!pipe) return { ok: true }; var t = PIPE[pipe.type][SZ.indexOf(pipe.size)]; return { ok: area <= t * pctFor(count) + 1e-9, full: area / t * 100, lim: pctFor(count) * 100 }; }
+  function smallest(area, count, type) { for (var i = 0; i < SZ.length; i++) if (area <= PIPE[type][i] * pctFor(count) + 1e-9) return SZ[i]; return null; }
+  function order(ft) { return Math.ceil(Math.max(ft * 1.1, ft + 10) / 5 - 1e-9) * 5; }
+  var OKS = { job: 'home biz', power: 'ac dcb dcs', feeds: 'house panel plugs range dryer heater pump welder gen rv30 rv50 tub meter other', volts: '120 240 big', neutral: 'y n', box: 'y n', dcuse: 'inv load', dcv: '12 24 48', place: 'bury wall pipe open other', damp: 'y n', have: 'y n', pfull: 'y n', psize: SZ.join(' '), ptype: 'pvc40 pvc80 pvc80s emt water', limit: '2 3 5', pvtied: '1 2 3' };
+  var FEEDS = { house: { n: 'y', label: 'What size breaker will feed the house? Not from what it pulls today.' }, panel: { n: 'y', label: 'What size breaker will feed that panel? Not from what it pulls today.' }, plugs: { v: '120', max: 20 }, range: { v: '240', n: 'y', tag: 1, label: 'What breaker does the range label call for? Most are 50 amp, some are 40.' }, dryer: { v: '240', n: 'y', d: 30, tag: 1 }, heater: { n: 'n' }, pump: { n: 'n', tag: 1, label: 'What breaker does the label on the pump or its box call for? Motors go by the label.' }, welder: { v: '240', n: 'n', tag: 1, label: 'What breaker does the welder label call for? Welders go by the label.' }, gen: { n: 'y', tag: 1, label: 'What size is the breaker or the big outlet on the generator? Go by that, not the watts.' }, rv30: { v: '120', b: 30, tag: 1 }, rv50: { v: '240', n: 'y', b: 50, tag: 1 }, other: {} };
+  function solve(q0) {
+    var q = Object.assign({}, q0), o = { status: 'need', need: [], pick: null, alt: null, checks: [], notes: [], rows: [], why: '' };
+    function ask(id, t) { o.need.push({ id: id, ask: t }); }
+    function callus(w) { o.status = 'callus'; o.why = w; o.need = []; return o; }
+    if (q.job === 'biz') return callus('We size business and commercial jobs with you.');
+    if (/^(208|277|480)$/.test(String(q.volts))) q.volts = 'big';
+    if (/^(110|115)$/.test(String(q.volts))) q.volts = '120';
+    if (/^(220|230)$/.test(String(q.volts))) q.volts = '240';
+    Object.keys(OKS).forEach(function (k) { if (q[k] !== undefined && q[k] !== null && q[k] !== '' && OKS[k].split(' ').indexOf(String(q[k])) < 0) ask(k, '"' + q[k] + '" is not an answer for ' + k + '. Use one of: ' + OKS[k].split(' ').join(', ') + '.'); });
+    ['breaker', 'amps', 'watts', 'ft', 'pvn', 'pvs', 'vmp', 'imp', 'isc'].forEach(function (k) { if (q[k] !== undefined && q[k] !== null && q[k] !== '' && !(Number(q[k]) > 0)) ask(k, '"' + q[k] + '" is not a number for ' + k + '.'); });
+    if (num(q.breaker) && num(q.breaker) <= 200 && STD.indexOf(num(q.breaker)) < 0) ask('breaker', q.breaker + ' amps is not a breaker size. What does the breaker say on it?');
+    if (o.need.length) return o;
+    if (q.power === 'ac' && q.feeds === 'tub') return callus('Hot tubs and pools have special ground wire rules.');
+    if (q.power === 'ac' && q.feeds === 'meter') return callus('Wire from the meter, pole or transformer has no breaker ahead of it.');
+    if (q.volts === 'big' && q.power !== 'dcb' && q.power !== 'dcs') return callus('It is 208, 277, 480 volt or 3-phase.');
+    if (q.place === 'other') return callus('It does not run in the ground, in a wall or in pipe.');
+    if (!q.job) ask('job', 'Is this for a house, farm or home shop, or for a business?');
+    if (!q.power) ask('power', 'Is it AC (after the inverter) or DC straight from batteries or solar panels?');
+    if (q.power === 'dcs') return solar(q, o, ask, callus);
+    if (q.power === 'dcb' && q.dcuse === 'inv') return Object.assign(callus('Battery to inverter cable is sized by that inverter\'s manual.'), { manual: true });
+
+    var ac = q.power !== 'dcb', B = num(q.breaker), ft = num(q.ft), V, F = {};
+    if (q.power === 'ac') {
+      F = FEEDS[q.feeds] || {};
+      if (!q.feeds) ask('feeds', 'What does the wire feed? A panel, a whole house, lights and plugs, a range, a dryer, a water heater, a well pump, a welder, a generator, a camper or something else?');
+      if (F.v && q.volts && q.volts !== F.v) { ask('volts', q.feeds === 'rv30' ? 'A 30 amp camper plug is 120 volts. A 50 amp one is 240. Which plug is it?' : 'That is normally ' + F.v + ' volts, not ' + q.volts + '. Which is right?'); return o; }
+      if (F.v) q.volts = F.v; if (F.n && q.volts !== '120' && q.neutral !== 'y') q.neutral = F.n; if (F.b && !B) B = F.b;
+      if (B && ((F.max && B > F.max) || (F.b && B !== F.b))) { ask('breaker', F.max ? 'Lights and plugs go on a 15 or 20 amp breaker. This one says ' + B + '. What does the wire really feed, or what size is the breaker?' : 'A ' + F.b + ' amp camper plug goes on a ' + F.b + ' amp breaker. This one says ' + B + '. Which is right?'); return o; }
+      if (!q.volts) ask('volts', 'Is it 120 or 240 volts?');
+      if (q.feeds && q.volts === '240' && !q.neutral) ask('neutral', 'Does it need 120 volts too, or only 240?');
+      if (q.feeds === 'pump' && !q.box) ask('box', 'Does the pump have a control box, and does this wire run from that box to the pump?');
+      if (q.feeds === 'pump' && q.box === 'y') return callus('Wire from a control box to the pump needs an extra wire.');
+      V = +q.volts;
+    }
+    if (q.power === 'dcb') { if (!q.dcuse) ask('dcuse', 'Does the battery wire feed the inverter, or a DC load like lights or a freezer?'); if (!q.dcv) ask('dcv', 'Is the battery 12, 24 or 48 volts?'); V = +q.dcv; }
+    var L = num(q.amps) || (num(q.watts) && V ? num(q.watts) / V : null);
+    if (num(q.amps) && num(q.watts) && V) { var wa = num(q.watts) / V; if (Math.abs(wa - L) > .15 * Math.max(wa, L)) { ask('amps', q.watts + ' watts at ' + V + ' volts is ' + r1(wa) + ' amps, not ' + r1(L) + '. Which is right? Clear the wrong one.'); return o; } L = Math.max(L, wa); }
+    if (B && B > 200) return callus('It is over 200 amps.');
+    if (!B && F.d && !(L * 1.25 > F.d)) { B = F.d; o.sized = 'usual'; }
+    if (!B && F.d) ask('breaker', 'A dryer is normally on 30 amps. This one pulls ' + r1(L) + '. What breaker does its label call for?');
+    else if (!B && F.label) ask('breaker', F.label);
+    else if (!B && !L && !num(q.watts)) ask('breaker', 'What size is the breaker? No breaker yet: how many amps or watts does it pull?');
+    if (F.max && L && (B ? L > B : L * 1.25 > F.max)) { ask('amps', r1(L) + ' amps is too much for one ' + (B || F.max) + ' amp circuit. Lights and plugs get split up: ' + Math.ceil(L / ((B || F.max) * .8) - 1e-9) + ' circuits here. How many amps on one of them?'); return o; }
+    if (q.feeds === 'heater' && L > 30) return callus('A water heater that big is most likely tankless. Its label splits it over more than one breaker.');
+    if (q.feeds === 'heater' && B && !L) ask('watts', 'How many watts does the water heater label say? Most are 4,500.');
+    if (q.feeds === 'heater' && B && L && (B < L * 1.25 - 1e-9 || B > topBrk(L))) { ask('breaker', 'A water heater that pulls ' + r1(L) + ' amps goes on a ' + pickBrk(L, true) + ' amp breaker, not ' + B + '. What does its label say?'); return o; }
+    if (B && L && L > B) { ask('breaker', 'The load is ' + r1(L) + ' amps but the breaker is ' + B + '. Which number is right?'); return o; }
+    if (!B && L && !F.label && !F.d) { B = pickBrk(L, ac); if (!B) return callus('It needs more than a ' + (ac ? 200 : 150) + ' amp breaker.'); o.sized = 'load'; }
+    if (ac && V === 120 && B > 50) return callus('That is a lot of power for 120 volts. Breakers over 50 amps are made for 240.');
+    if (B && V) o.breaker = brkText(B, V, ac);
+    if (!ft) ask('ft', 'How many feet one way, the way the wire runs?');
+    if (!q.place) ask('place', 'Will it be buried with no pipe, inside walls, or in conduit?');
+    if (q.place === 'wall' && !q.damp) ask('damp', 'Are the walls dry, or is it damp or a barn with animals?');
+    var pipe = null;
+    if (q.place === 'pipe') {
+      if (!q.have) ask('have', 'Is the pipe in already?');
+      if (q.have === 'y') {
+        if (q.pfull === 'y') return callus('The pipe already has wires in it.'); if (q.ptype === 'water') return callus('Water pipe is not made for wire.');
+        if (!q.psize) ask('psize', 'What size is the pipe?');
+        if (!q.pfull) ask('pfull', 'Is the pipe empty?');
+        if (q.psize) pipe = { size: q.psize, type: ptype(q.ptype) };
+      }
+    }
+    if (q.place === 'open' && ac) return callus('Open AC wiring needs a look first.');
+    if (o.need.length) return o;
+
+    var c = { ac: ac, dc: !ac, B: B, L: L, I: L || .8 * B, V: V, ft: ft, limit: num(q.limit) || 3, house: q.feeds === 'house' && q.volts === '240', n: ac && q.volts === '240' && q.neutral === 'y' ? 3 : 2 };
+    o.c = c; o.order = order(ft);
+    var A, Z, main, alt, AL = !c.dc;
+    if (q.place === 'wall' && q.damp === 'n') { A = tryCable(cables(NM, 'NM', 'cu', 60), c); Z = tryCable(AL ? cables(SER, 'SER', 'al', 75) : [], c); main = A.pick || Z.pick; alt = A.pick && B >= 60 ? Z.pick : null; }
+    else if (q.place === 'wall') { A = tryCable(cables(UF, 'UF', 'cu', 60), c); Z = { rows: [] }; main = A.pick; }
+    else if (q.place === 'bury') {
+      A = tryCable(cables(UF, 'UF', 'cu', 60), c); Z = tryCable(AL ? cables(URD, 'URD', 'al', 75) : [], c);
+      if (A.pick && (IX[A.pick.hot] <= IX['10'] || !Z.pick)) { main = A.pick; alt = Z.pick; } else { main = Z.pick; alt = A.pick; }
+    } else if (q.place === 'open') { main = tryBatt(c); A = main; Z = { rows: [] }; main = A.pick; }
+    else if (q.place === 'pipe') {
+      A = trySingles(THHN, 'cu', c, pipe); Z = trySingles(AL ? XHHW : [], 'al', c, pipe);
+      if (A.pick && (IX[A.pick.hot] < IX['4'] || !Z.pick)) { main = A.pick; alt = Z.pick; } else { main = Z.pick; alt = A.pick; }
+    }
+    var over = false;
+    if (!main && (A.near || Z.near)) { main = A.near || Z.near; over = true; }
+    var src = main && (A.pick === main || A.near === main ? A : Z), ld = A.load || Z.load;
+    if (c.dc && q.place !== 'open' && (!main || IX[main.hot] > IX['2'])) return callus('Battery power at ' + V + ' volts loses too much over ' + ft + ' feet at this load.');
+    if (!main) {
+      o.rows = A.rows; var t = A.tight || Z.tight, s = A.short || Z.short;
+      if (ld) { o.maybe = ld; ask('amps', 'What are the real amps? With this breaker, the wire we carry only works when the load is known. Not sure? Call us.'); return o; }
+      if (t) return callus(lab(t.hot) + (t.metal === 'al' ? ' aluminum' : ' copper') + ' is the right wire, but it does not fit that pipe. It needs ' + (t.need ? t.need + ' inch' : 'more than 4 inch') + ' pipe and this is ' + pipe.size + ' inch.');
+      if (s) return callus('The distance calls for ' + s.name + ', but the ground wire inside that cable is too small once the wire is upsized.');
+      if (!A.rows.concat(Z.rows).some(function (r) { return r.amp; })) return callus('No ' + (q.place === 'bury' ? 'direct burial wire' : 'wire') + ' we carry for this spot is rated for a ' + c.B + ' amp breaker.' + (q.place === 'pipe' ? '' : ' Wire in pipe may work.'));
+      return callus('No wire we carry keeps the drop near ' + c.limit + '% at this distance and load.');
+    }
+    o.status = 'ok'; o.pick = main; o.alt = alt || null; o.rows = src.rows; o.pipe = pipe; o.over = over;
+    var nr = !over && main !== A.pick && A.near && !A.pick ? A.near : src.near;
+    if (nr && nr !== main && (IX[nr.hot] < IX[main.hot])) o.near = nr;
+    if (ld && IX[ld.hot] <= IX[main.hot] && ld !== main) o.maybe = ld;
+    finish(q, o, c);
+    return o;
+  }
+
+  function FEEDS_FIXED(q) { var f = q.power === 'ac' ? FEEDS[q.feeds] || {} : {}; return !!(f.b || f.max || f.label || f.d); }
+  function brkText(B, V, ac) { return ac ? B + ' amp, ' + (V === 240 ? 2 : 1) + '-pole breaker' : B + ' amp fuse or breaker, rated for DC' + (V === 48 ? ' at 80 volts or more' : '') + ', right at the battery'; }
+  function biggest(p, c) { if (p.amp.how !== 'full') return c.B; var m = c.B; (c.dc ? DC_BRK : AC_BRK).forEach(function (b) { if (b <= p.amp.a) m = Math.max(m, b); }); return m; }
+
+  function tryBatt(c) {
+    var res = { pick: null, rows: [], near: null };
+    BATT.forEach(function (b) {
+      var a = ampCheck(b[0], 'cu', 75, c), d = drop(b[0], 'cu', c), y = { hot: b[0], metal: 'cu', temp: 75, fam: 'BATT', n: 2, g: null, name: lab(b[0]) + ' battery cable', ref: b[1], amp: a, drop: d };
+      res.rows.push({ s: b[0], d: d, amp: a.ok }); if (a.ok && d > c.limit && d <= c.limit + 1) res.near = y; if (a.ok && d <= c.limit && !res.pick) res.pick = y;
+    });
+    return res;
+  }
+
+  function ptype(t) { return t === 'pvc40' || t === 'emt' ? t : 'pvc80'; }
+  function plain(p) {
+    if (p.fam === 'NM') return p.name + ' (Romex) with ground, copper';
+    if (p.fam === 'UF') return p.name + ' direct burial cable with ground, copper';
+    if (p.fam === 'URD') return p.name + ', aluminum';
+    if (p.fam === 'SER') return p.name + ' cable, aluminum';
+    if (p.fam === 'BATT') return p.name + ', red and black';
+    if (p.fam === 'PV') return lab(p.hot) + ' PV wire, red and black';
+    return lab(p.hot) + (p.metal === 'al' ? ' XHHW-2 aluminum' : ' THHN copper');
+  }
+  function parts(p, c, ord) {
+    if (p.fam === 'THHN' || p.fam === 'XHHW') {
+      var a = [], w = lab(p.hot) + ' ' + (p.metal === 'al' ? 'XHHW-2 aluminum' : 'THHN');
+      if (c.dc) a = [w + ' red, ' + ord + ' ft', w + ' black, ' + ord + ' ft'];
+      else if (c.n === 3) a = [w + ' for 2 hots, ' + ord + ' ft each', w + ' for the neutral (white), ' + ord + ' ft'];
+      else if (c.V === 240) a = [w + ' for 2 hots, ' + ord + ' ft each'];
+      else a = [w + ' for the hot, ' + ord + ' ft', w + ' for the neutral (white), ' + ord + ' ft'];
+      if (p.g) a.push(lab(p.g) + ' THHN green for the ground, ' + ord + ' ft');
+      return a;
+    }
+    if (p.fam === 'BATT' || p.fam === 'PV') return [lab(p.hot) + ' red, ' + ord + ' ft', lab(p.hot) + ' black, ' + ord + ' ft'];
+    return [p.name + ', ' + ord + ' ft'];
+  }
+  function find(p) { return p.ref && p.fam !== 'BATT' ? p.ref : p.fam === 'PV' ? 'PV wire' : p.fam === 'BATT' ? 'battery cable' : p.fam === 'XHHW' ? 'XHHW' : lab(p.hot).replace(' kcmil', '') + ' THHN'; }
+
+  function finish(q, o, c) {
+    var p = o.pick, m = p.metal === 'al' ? 'aluminum' : 'copper', a = p.amp;
+    o.title = plain(p); o.parts = parts(p, c, o.order); o.find = find(p); o.altTitle = o.alt ? plain(o.alt) : '';
+    o.checks.push({ ok: true, t: a.how === 'house' ? lab(p.hot) + ' ' + m + ' is the code size for a ' + c.B + ' amp whole-house wire.' : a.how === 'next' ? lab(p.hot) + ' ' + m + ' carries ' + a.a + ' amps. The load is ' + r1(c.L) + ', so a ' + c.B + ' amp breaker is allowed.' : lab(p.hot) + ' ' + m + ' carries ' + a.a + ' amps. The breaker is ' + c.B + '.' });
+    o.checks.push({ ok: !o.over, t: 'Drop is ' + pc(p.drop, c.limit) + ' at ' + r1(c.I) + ' amps over ' + c.ft + ' ft. The limit is ' + c.limit + '%.' });
+    if (o.over) o.okIf = (c.L ? 'Call' : 'Fine if it never pulls more than ' + maxAmps(p.hot, p.metal, c) + ' amps. Over that, call') + ' us before you order. The drop is ' + pc(p.drop, c.limit) + '.';
+    if (p.g && !c.dc) o.checks.push({ ok: true, t: (p.fam === 'URD' && p.n > c.n ? 'One full-size wire is left for the ground.' : 'Ground is ' + lab(p.g) + '. Big enough.') });
+    if (p.area) o.checks.push({ ok: true, t: o.pipe ? 'The ' + o.pipe.size + ' inch pipe would be ' + Math.round(p.fit.full) + '% full. The limit is ' + p.fit.lim + '%.' : 'Smallest pipe is ' + p.need + ' inch PVC, schedule 40.' });
+    if (!c.L) o.notes.push('Real amps not given, so the drop is figured at ' + r1(c.I) + ' amps (80% of the breaker).' + (!o.over && !o.near && IX[p.hot] > firstAmp(p.metal, p.temp, c) ? ' If it really pulls less, smaller wire may do. Type the real amps if you know them.' : ''));
+    var open = c.ac && q.feeds === 'panel', most = open ? biggest(p, c) : c.B, up = c.L && c.L * 1.25 > c.B + 1e-9 && !(FEEDS[q.feeds] || {}).tag ? pickBrk(c.L, c.ac) || nextStd(c.L * 1.25) : 0;
+    o.up = up;
+    o.checks.push({ ok: !up, t: o.sized === 'load' ? c.B + ' amps is the right ' + (c.dc ? 'fuse or breaker' : 'breaker') + ' for ' + r1(c.L) + ' amps (the load plus 25%, then the next size up). If the label names a breaker size, use that one.' : o.sized ? 'A dryer goes on a 30 amp breaker unless its label says more.' : up ? 'A ' + c.B + ' amp breaker is small for ' + r1(c.L) + ' amps.' : c.ac && (FEEDS[q.feeds] || {}).b ? 'A ' + c.B + ' amp camper plug always goes on a ' + c.B + ' amp breaker.' : c.ac && (FEEDS[q.feeds] || {}).tag ? (q.feeds === 'gen' ? 'The generator decides the breaker, not the wire.' : 'The label on it decides the breaker.') + ' This wire fits a ' + c.B + ' amp one.' : 'The ' + c.B + ' amp breaker fits this wire' + (c.L ? ' and this load.' : '.') });
+    o.checks.push({ ok: true, t: open ? 'The biggest breaker this wire can be on is ' + most + ' amps.' : up ? 'Not over ' + c.B + ' amps with this wire. A bigger breaker needs its own answer here.' : 'Keep it at ' + c.B + ' amps. If it trips, never put in a bigger one. Find out why.' });
+    if (!o.sized && !up && c.L && !FEEDS_FIXED(q) && c.B > topBrk(c.L)) o.notes.push('A ' + c.B + ' amp breaker is big for ' + r1(c.L) + ' amps. If this feeds one thing only, its label says the most it can be on.');
+    if (up) o.okIf = (o.okIf ? o.okIf + ' ' : '') + 'Does it run 3 hours or more at a time? If it does, ' + (q.feeds === 'plugs' ? 'split it onto two circuits.' : up > 200 ? 'it needs more than a 200 amp breaker. Pick "More than 200" for the breaker.' : 'it needs a ' + up + ' amp breaker and maybe bigger wire. Change the breaker to ' + up + ' to see it.');
+    if (c.ac) o.notes.push('The breaker has to be made for that panel. Go by the brand on the panel door.');
+    if (q.feeds === 'plugs') o.notes.push('Plugs in a barn, garage, kitchen, bath, basement or outside need GFCI. House rooms need AFCI. Ask the inspector which breaker.');
+    if (c.dc && (p.fam === 'NM' || p.fam === 'UF')) o.notes.push('Black is plus, white is minus.' + (p.n === 3 ? ' Red is not used.' : ''));
+    else if (c.n === 2 && p.n === 3 && (p.fam === 'NM' || p.fam === 'UF')) o.notes.push('One wire in this cable is not used. Cap it at both ends.');
+    if (c.dc) o.notes.push('The fuse or breaker goes right at the battery and must be rated for DC. A house breaker may not be. It also has to be able to stop a short on that battery. On lithium, use a Class T fuse or the kind the battery manual names.');
+    if (p.temp === 75 && !c.dc && a.how !== 'house' && (CAP[p.metal][p.hot] || amps60(p.hot, p.metal)) < most && most <= 100) o.notes.push('Both ends must be marked 75 C, as most breakers are. If one is not, go one size bigger.');
+    if (o.near) o.notes.push('Smaller wire comes close on voltage drop. Call us before you go smaller.');
+    if (o.maybe) o.notes.push('Smaller wire may be allowed when the load is known. Call us before you go smaller.');
+    if (p.fam === 'UF' && q.place === 'bury') o.notes.push('Bury it 24 inches deep. Call 811 before digging.');
+    if (q.place === 'bury') o.notes.push('Where it comes up out of the ground it needs pipe over it.');
+    if (c.V === 240 && c.n === 2 && (p.fam === 'NM' || p.fam === 'UF') && p.n === 2) o.notes.push('On 240 volts the white wire is hot too. Mark it at both ends.');
+    if (p.fam === 'URD') { o.notes.push('Bury it 24 inches deep. Call 811 before digging.'); o.notes.push(p.n > c.n ? 'Mark one full-size black wire green for the ground' + (c.V === 120 ? ' and one white for the neutral' : '') + ', at both ends. Cap the striped wire. It is not used.' : 'The striped wire is the ground: mark it green at both ends.' + (c.n === 3 || c.V === 120 ? ' Mark one black wire white for the neutral.' : '')); o.notes.push('URD stays outside. At the building it changes to Romex or wire in pipe, in a box or shutoff.'); if (q.feeds === 'panel' || q.feeds === 'plugs' || q.feeds === 'other') o.notes.push('Going to a barn with animals? Ask your inspector first. Some want a copper ground there.'); }
+    if (q.place === 'wall' || q.place === 'pipe') o.notes.push('Figured for normal heat, with no other working wires in the same ' + (q.place === 'pipe' ? 'pipe' : 'bundle') + '. A hot attic, pipe on a roof or a shared ' + (q.place === 'pipe' ? 'pipe' : 'bundle') + ' needs a second look. Call us.');
+    if (p.fam === 'NM') o.notes.push('Romex is for dry, inside walls only. Never outside, in the ground or in a wet place.');
+    if (q.place === 'pipe') o.notes.push('Underground or outside, the wire must say THWN-2 or XHHW-2 on it. Buried PVC goes 18 inches deep, 24 under a lane or drive.');
+    if (q.place === 'wall' && q.damp === 'y') o.notes.push('Barns with animals have extra rules. Check them with your inspector.');
+    if (c.n === 3 && (q.feeds === 'panel' || q.feeds === 'house' || q.feeds === 'other') && (q.place === 'bury' || q.place === 'pipe')) o.notes.push('A panel in another building needs all 4 wires, a ground rod and a main shutoff there.');
+    if ((c.B <= 30 && IX[p.hot] > IX['8']) || (c.B <= 50 && IX[p.hot] > IX['4']) || (c.B <= 70 && IX[p.hot] > IX['2']) || (c.B <= 125 && IX[p.hot] > IX['2/0']) || IX[p.hot] > IX['300']) o.notes.push('This wire will likely not fit under a ' + c.B + ' amp breaker screw. Then each end gets a splice to short copper wire' + (p.metal === 'al' ? ', with connectors made for aluminum.' : '.'));
+    else if (p.metal === 'al') o.notes.push('Aluminum needs lugs marked AL.');
+    o.say = say(q, o, c);
+  }
+  function say(q, o, c) {
+    var p = o.pick, w = q.place === 'bury' ? ' It goes straight in the ground, 24 inches deep.' : p.fam === 'NM' || p.fam === 'SER' ? ' It is for inside dry walls.' : o.pipe ? ' It fits your ' + o.pipe.size + ' inch pipe.' : p.need ? ' You need at least ' + p.need + ' inch pipe.' : '';
+    if (o.over && c.L) return 'Call us before you order this one.';
+    var brk = c.dc ? ' Put a ' + brkText(c.B, c.V, false) + '.' : o.sized ? ' Put it on a ' + brkText(c.B, c.V, true) + ', no bigger.' : '', fuse = '';
+    var lead = '';
+    return lead + 'For ' + (o.sized === 'load' ? r1(c.L) + ' amps at ' : 'a ' + c.B + ' amp breaker at ') + c.ft + ' feet, you want ' + o.title + ', about ' + o.order + ' feet' + (p.area ? ' of each wire' : '') + '.' + w + brk + fuse;
+  }
+
+  function solar(q, o, ask, callus) {
+    var n = num(q.pvn), s = num(q.pvs), k = +q.pvtied || 1, ft = num(q.ft), vmp = num(q.vmp) || 41.54, imp = num(q.imp) || 14.93, isc = num(q.isc) || 15.94, pipe = null;
+    if (k >= 3) return callus('3 or more strings are tied together. Each one needs its own fuse, ' + nextStd(isc * 1.5625) + ' amp for these panels, if the panel label allows that much.');
+    if (n && n > 8) return callus('More than 8 panels in one string. Call us and we check the cold volts against the inverter.');
+    if (!n) ask('pvn', 'How many panels are in each string?');
+    if (!s) ask('pvs', 'How many strings are there?');
+    if (!q.pvtied && s !== 1) ask('pvtied', 'Are any strings tied together at the panels, or does each one get its own pair of wires?');
+    if (!ft) ask('ft', 'How many feet one way, from the panels to the inverter?');
+    if (!q.place) ask('place', 'Is the solar wire in pipe, or open on the rack?');
+    if (q.place === 'wall') return callus('Solar wire inside a building has its own rules.');
+    if (s && k === 2 && s % 2) { ask('pvs', 'Strings are tied in twos, but the count is odd. How many strings are there?'); return o; }
+    var pairs = s ? s / k : 0;
+    if (pairs > (k === 2 ? 3 : 4)) return callus('More than ' + (k === 2 ? 3 : 4) + ' pairs of solar wire. Call us and we lay it out with you.');
+    if (q.place === 'pipe') {
+      if (!q.have) ask('have', 'Is the pipe in already?');
+      if (q.have === 'y') { if (q.pfull === 'y') return callus('The pipe already has wires in it.'); if (q.ptype === 'water') return callus('Water pipe is not made for wire.'); if (!q.psize) ask('psize', 'What size is the pipe?'); if (!q.pfull) ask('pfull', 'Is the pipe empty?'); if (q.psize) pipe = { size: q.psize, type: ptype(q.ptype) }; }
+    }
+    if (o.need.length) return o;
+    if (n * vmp * 1.46 > 600) return callus('That string can go over 600 volts on a cold day.');
+    if (!upTo(PV_SW, isc * k * 1.25)) return callus('That is more solar amps than one disconnect we use.');
+    var need = isc * k * 1.5625, I = imp * k, V = n * vmp, inPipe = q.place !== 'open', limit = num(q.limit) || 3, list = ['10', '8'].map(function (z) {
+      var area = inPipe ? pairs * 2 * row(z)[7] + row('8')[7] : 0, cnt = pairs * 2 + 1;
+      return { hot: z, metal: 'cu', temp: 75, fam: inPipe ? 'THHN' : 'PV', n: 2, g: null, amp: { ok: amps(z, 'cu', 75) >= need, a: amps(z, 'cu', 75) }, drop: 2 * ft / 1000 * PVOHM[z] * I / V * 100, area: area, fit: fit(area, cnt, pipe), need: area ? smallest(area, cnt, pipe ? pipe.type : 'pvc40') : '' };
+    });
+    o.c = { dc: true, V: V, I: I, ft: ft, limit: limit, n: 2, pv: true }; o.order = order(ft) * pairs; o.pipe = pipe;
+    o.rows = list.map(function (y) { return { s: y.hot, d: y.drop, amp: y.amp.ok }; });
+    var good = list.filter(function (y) { return y.amp.ok && y.drop <= limit; })[0], soft = list.filter(function (y) { return y.amp.ok && y.drop <= limit + 1; })[0], p = soft && soft !== good ? soft : good;
+    if (!list.some(function (y) { return y.amp.ok; })) return callus('These panels need ' + r1(need) + ' amps of wire. Our biggest solar wire is 8 AWG, good for ' + list[1].amp.a + '.');
+    if (k === 1 && !list[0].amp.ok) return callus('These panels need ' + r1(need) + ' amps of wire. Our #10 carries ' + list[0].amp.a + '.');
+    if (k === 1 && p !== list[0]) return callus('Our #10 solar wire drops ' + r1(list[0].drop) + '% at this distance' + (list[1].drop <= limit + 1 ? ', #8 drops ' + r1(list[1].drop) + '%' : '') + '. Call us and we pick with you.');
+    if (!p) return callus('No solar wire we stock keeps the drop near ' + limit + '% at this distance.');
+    if (!p.fit.ok) return callus('It does not fit that pipe. It needs ' + p.need + ' inch pipe and this is ' + pipe.size + ' inch.');
+    o.status = 'ok'; o.pick = p; o.over = p.drop > limit; if (o.over) o.okIf = 'Call us before you order. The drop is ' + r1(p.drop) + '%.'; else if (k === 2) o.okIf = 'Call us before you order. We check that the inverter takes two strings on one input, and that the wire is big enough if the panels are two-sided.'; o.alt = p !== good ? good || null : null; o.altTitle = o.alt ? plain(o.alt) : '';
+    o.title = plain(p); o.find = inPipe ? lab(p.hot) + ' THHN' : 'PV wire';
+    o.parts = inPipe ? [lab(p.hot) + ' THHN red, ' + o.order + ' ft', lab(p.hot) + ' THHN black, ' + o.order + ' ft', '8 AWG THHN green for the ground, ' + order(ft) + ' ft'] : [lab(p.hot) + ' PV wire red, ' + o.order + ' ft', lab(p.hot) + ' PV wire black, ' + o.order + ' ft'];
+    o.checks.push({ ok: true, t: lab(p.hot) + ' copper carries ' + p.amp.a + ' amps. The code figure for this string is ' + r1(need) + '.' });
+    o.checks.push({ ok: p.drop <= limit, t: 'Drop is ' + pc(p.drop, limit) + ' at ' + r1(I) + ' amps and ' + Math.round(V) + ' volts over ' + ft + ' ft. The limit is ' + limit + '%.' });
+    if (inPipe) o.checks.push({ ok: true, t: pipe ? 'The ' + pipe.size + ' inch pipe would be ' + Math.round(p.fit.full) + '% full. The limit is 40%.' : 'Smallest pipe is ' + p.need + ' inch PVC, schedule 40.' });
+    o.breaker = 'DC disconnect switch, ' + upTo(PV_SW, isc * k * 1.25) + ' amp and 600 volt DC or bigger, one for each ' + (k === 2 ? 'pair of strings' : 'string');
+    if (k === 2) o.notes.push('A breaker used in place of the switch has to be ' + nextStd(isc * 3.125) + ' amp, rated for solar DC.');
+    o.notes.push('No string fuses with 1 or 2 strings on one inverter input. 3 or more joined there each need a ' + nextStd(isc * 1.5625) + ' amp fuse.');
+    o.notes.push(k === 2 ? 'Two strings tied together need a 50 amp Y connector, not the common 30 amp one.' : 'Each string gets its own red and black wire.');
+    if (q.place === 'bury') o.notes.push('Solar wire goes in pipe underground. This is figured for pipe, 18 inches deep.');
+    if (inPipe) o.notes.push('Pipe on a hot roof or in an attic needs a second look. Call us, the wire may have to be bigger.');
+    if (inPipe) o.notes.push('On the rack itself use PV wire. THHN is only for inside the pipe, and must say THWN-2 when the pipe is outside.');
+    o.say = o.okIf ? 'Call us before you order this one.' : 'For ' + s + (s === 1 ? ' string of ' : ' strings of ') + n + ' panels at ' + ft + ' feet, you want ' + o.title + (inPipe ? ', red and black' : '') + ', about ' + o.order + ' feet of each color.' + (inPipe ? (pipe ? ' It fits your ' + pipe.size + ' inch pipe.' : ' It must go in pipe, at least ' + p.need + ' inch.') : '');
+    o.notes.push('This sizes the wire only, not the string or the inverter.');
+    return o;
+  }
+  return { solve: solve, plain: plain, lab: lab, r1: r1, drop: drop, amps: amps, T: T, IX: IX };
+})();
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i),f=$('f'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const val=n=>(f.querySelector(`[name=${n}]:checked`)||{}).value||'';
+const read=()=>({job:val('job'),power:val('power'),volts:val('volts'),neutral:val('neutral'),feeds:val('feeds'),box:val('box'),dcuse:val('dcuse'),dcv:val('dcv'),place:val('place'),damp:val('damp'),have:val('have'),
+ breaker:$('breaker').value,amps:$('amps').value,watts:$('watts').value,ft:$('ft').value,psize:$('psize').value,ptype:$('ptype').value,pfull:$('pfull').value,limit:$('limit').value,
+ pvn:$('pv-n').value,pvs:$('pv-s').value,pvtied:$('pv-tied').value,vmp:$('pv-vmp').value,imp:$('pv-imp').value,isc:$('pv-isc').value});
+const tick=ok=>`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${ok?'M2 9l4 4 8-10':'M3 3l10 10M13 3L3 13'}" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
+const CU='#b8693a',AL='#b9bec2',COL={k:'#1d1d1f',r:'#c4232b',w:'#f6f4ef',g:'#2c8a4b'};
+const brkLine=o=>esc(o.breaker[0].toUpperCase()+o.breaker.slice(1));
+const thick=s=>12+WIRE.IX[s]*1.7;
+
+function cable(p,c){
+ const jac=p.fam==='NM'?{14:'#f6f4ef',12:'#f3cf2f',10:'#ef7d1a'}[p.hot]||'#2a2a2c':p.fam==='UF'||p.fam==='SER'?'#8f979c':null,tip=p.metal==='al'?AL:CU;
+ let w=[];
+ if(p.fam==='URD')w=[...Array(p.n)].map(()=>['k',p.hot]).concat([['y',p.gw]]);
+ else if(p.fam==='BATT'||p.fam==='PV')w=[['r',p.hot],['k',p.hot]];
+ else w=[['k',p.hot],...(p.n===3?[['r',p.hot]]:[]),['w',p.hot],['b',p.g]];
+ const hs=w.map(x=>x[0]==='b'?Math.max(6,thick(x[1])*.5):thick(x[1])),gap=7,H=hs.reduce((a,b)=>a+b+gap,-gap),y0=(150-H)/2;let y=y0,s='';
+ w.forEach((x,i)=>{const h=hs[i],m=y+h/2,open=!jac;
+  if(x[0]==='b')s+=`<rect x="${open?20:300}" y="${y}" width="${open?590:300}" height="${h}" rx="2" fill="${tip}"/>`;
+  else{s+=`<rect x="${open?20:300}" y="${m-h*.32}" width="${open?590:300}" height="${h*.64}" rx="2" fill="${tip}"/><rect x="${open?20:300}" y="${y}" width="${open?500:210}" height="${h}" fill="${COL[x[0]]||COL.k}" stroke="#1d1d1f" stroke-width="1"/><rect x="${open?20:300}" y="${y+h*.16}" width="${open?500:210}" height="${h*.16}" fill="#fff" opacity=".22"/>`;
+   if(x[0]==='y')s+=`<rect x="20" y="${m-2}" width="500" height="4" fill="#f3cf2f"/>`}
+  y+=h+gap});
+ if(jac){const dark=jac==='#2a2a2c';s+=`<rect x="10" y="${y0-12}" width="310" height="${H+24}" rx="12" fill="${jac}" stroke="#1d1d1f" stroke-width="1.5"/><rect x="14" y="${y0-4}" width="302" height="9" rx="4" fill="#fff" opacity=".25"/><text x="30" y="${75+7}" font-family="Archivo,Arial,sans-serif" font-size="25" font-weight="600" fill="${dark?'#fff':'#1d1d1f'}">${esc(p.name)} ${p.fam==='SER'?'AL':'W/G CU'} 600V</text>`}
+ return `<svg viewBox="0 0 620 150" role="img" aria-label="Drawing of ${esc(WIRE.plain(p))}">${s}</svg><p>${p.fam==='URD'?'The striped wire is '+(p.gw===p.hot?'':'the small one, and is ')+(p.n>c.n?'not used here.':'the ground here.'):p.fam==='PV'||p.fam==='BATT'?'Red is positive, black is negative.':p.fam==='SER'?'Gray outer jacket, aluminum wires.':p.fam==='UF'?'Gray solid jacket, made to be buried.':'Jacket color goes by size: white 14, yellow 12, orange 10, black 8 and 6.'}</p>`;
+}
+function pipe(o){
+ const p=o.pick,c=o.c,pairs=c.pv?Math.round(o.order/(Math.ceil(Math.max(c.ft*1.1,c.ft+10)/5-1e-9)*5)):1,A=WIRE.T,ix=WIRE.IX,col=p.metal==='al'?8:7;
+ let w=[];
+ if(c.dc)for(let i=0;i<pairs;i++)w.push(['r',A[ix[p.hot]][col]],['k',A[ix[p.hot]][col]]);
+ else{w=[['k',A[ix[p.hot]][col]]];if(c.V===240)w.push(['r',A[ix[p.hot]][col]]);if(c.n===3||c.V===120)w.push(['w',A[ix[p.hot]][col]])}
+ if(p.g||c.pv)w.push(['g',A[ix[p.g||'8']][7]]);
+ const size=o.pipe?o.pipe.size:p.need,D={'1/2':[.602,.526,.622],'3/4':[.804,.722,.824],'1':[1.029,.936,1.049],'1-1/4':[1.36,1.255,1.38],'1-1/2':[1.59,1.476,1.61],'2':[2.047,1.913,2.067],'2-1/2':[2.445,2.29,2.731],'3':[3.042,2.864,3.356],'3-1/2':[3.521,3.326,3.834],'4':[3.998,3.786,4.334]}[size][o.pipe?{pvc40:0,pvc80:1,emt:2}[o.pipe.type]:0],R=62,k=R/(D/2),put=[];
+ w.map(x=>[x[0],Math.sqrt(x[1]/Math.PI)*k]).sort((a,b)=>b[1]-a[1]).forEach(([cl,r])=>{let b=null;
+  for(let x=-R;x<=R;x+=2)for(let y=R;y>=-R;y-=2)if(Math.hypot(x,y)+r<=R+.5&&put.every(q=>Math.hypot(x-q.x,y-q.y)>=r+q.r-.6)&&(!b||y>b.y||(y===b.y&&Math.abs(x)<Math.abs(b.x))))b={x,y};
+  if(b)put.push({x:b.x,y:b.y,r,cl})});
+ const tip=p.metal==='al'?AL:CU,emt=o.pipe&&o.pipe.type==='emt';
+ return `<svg viewBox="0 0 620 150" role="img" aria-label="End view of the ${esc(size)} inch pipe with the wires in it, drawn to scale"><circle cx="150" cy="75" r="${R+9}" fill="${emt?'#c3c9cd':'#7d868b'}"/><circle cx="150" cy="75" r="${R}" fill="#f7f8f8"/>${put.map(q=>`<circle cx="${150+q.x}" cy="${75+q.y}" r="${q.r.toFixed(1)}" fill="${COL[q.cl]}" stroke="#1d1d1f"/><circle cx="${150+q.x}" cy="${75+q.y}" r="${(q.r*.6).toFixed(1)}" fill="${tip}"/>`).join('')}<g font-family="Archivo,Arial,sans-serif" font-weight="600" fill="#1b1a18"><text x="260" y="62" font-size="34">${esc(size)} inch pipe</text><text x="260" y="98" font-size="24">${w.length} wires${o.pipe?', '+Math.round(p.fit.full)+'% full':', smallest that works'}</text></g></svg><p>End view, drawn to scale.</p>`;
+}
+const blank=`<svg viewBox="0 0 620 150" role="img" aria-label="Drawing of an unmarked cable"><rect x="300" y="38" width="300" height="20" fill="${CU}"/><rect x="300" y="32" width="210" height="32" fill="#1d1d1f"/><rect x="300" y="66" width="300" height="12" fill="${CU}"/><rect x="300" y="92" width="300" height="20" fill="${CU}"/><rect x="300" y="86" width="210" height="32" fill="#f6f4ef" stroke="#1d1d1f"/><rect x="10" y="20" width="310" height="110" rx="12" fill="#f7f8f8" stroke="#1d1d1f" stroke-width="1.5" stroke-dasharray="7 6"/></svg><p>Your wire shows up here.</p>`;
+
+function note(q,o){
+ const L=['WIRE LIST '+new Date().toLocaleString([], {dateStyle:'short',timeStyle:'short'}),'Company: '+($('who').value||'not given')+', '+($('phone').value||'no phone')];
+ if($('town').value)L.push('Job: '+$('town').value);
+ const fd=f.querySelector('[name=feeds]:checked');if(q.power==='ac'&&fd)L.push('Feeds: '+fd.parentNode.textContent.trim());
+ if(q.job==='biz')[['Volts and phase','bz-volts'],['Breaker or amps','bz-amps'],['Feet one way','bz-feet'],['Runs','bz-run'],['Needed by','bz-when']].forEach(([a,i])=>L.push(a+': '+($(i).value||'not asked')));
+ else{L.push([q.power==='ac'?'AC '+(q.volts==='big'?'208/277/480 V or 3-phase':o.c?o.c.V+' V'+(o.c.V===240?(o.c.n===3?', needs 120 V too':', no neutral'):''):q.volts?q.volts+' V':''):q.power==='dcb'?'DC from batteries '+(q.dcv?q.dcv+' V':''):q.power==='dcs'?'DC from solar, '+(q.pvs||'?')+' strings of '+(q.pvn||'?'):'power not asked',q.breaker?'breaker '+(+q.breaker>200?'over 200':q.breaker)+' A':'',q.amps?'pulls '+q.amps+' A':'',q.watts?q.watts+' W':''].filter(Boolean).join(', '));
+  L.push((q.ft?q.ft+' ft one way':'feet not asked')+', '+({bury:'buried, no pipe',wall:'inside walls'+(q.damp==='y'?', damp or barn':''),pipe:'in pipe'+(q.have==='y'?', '+q.psize+' inch there now':', pipe not in yet'),open:'open',other:'in the air or other'}[q.place]||'place not asked'))}
+ if(o.status==='callus')L.push('PLEASE CALL ME ABOUT THIS ONE: '+o.why);
+ if(o.status==='ok'){if(o.okIf)L.push('CHECK FIRST: '+o.okIf);L.push('PICK: '+o.title);o.parts.forEach(x=>L.push('- '+x));if(o.breaker)L.push('- '+o.breaker);if(o.altTitle)L.push('Other choice: '+o.altTitle);o.checks.concat(o.notes.map(t=>({t}))).forEach(x=>L.push('- '+x.t))}
+ if(o.status==='need')L.push('STILL OPEN: '+o.need.map(x=>x.ask).join(' '));
+ return L.join('\n');
+}
+let last='',lastM='';
+function draw(){
+ const q=read(),fixV={plugs:1,range:1,dryer:1,welder:1,rv30:1,rv50:1}[q.feeds];if(fixV)q.volts='';if(q.feeds!=='other')q.neutral='';if(q.feeds!=='pump')q.box='';
+ const o=WIRE.solve(q),home=q.job==='home',ac=q.power==='ac',load=q.power==='dcb'&&q.dcuse==='load',pv=q.power==='dcs',acgo=ac&&q.feeds&&q.feeds!=='tub'&&q.feeds!=='meter'&&q.box!=='y'&&(fixV||(q.volts&&q.volts!=='big')),go=home&&(acgo||load||pv);
+ const show={biz:q.job==='biz',power:home,feeds:home&&ac,box:home&&ac&&q.feeds==='pump',volts:home&&ac&&q.feeds&&q.feeds!=='tub'&&q.feeds!=='meter'&&!fixV&&q.box!=='y',neutral:home&&ac&&q.feeds==='other'&&q.volts==='240',dcuse:home&&q.power==='dcb',dcv:home&&load,pv:home&&pv,load:home&&(acgo||load),ft:go,place:go,damp:go&&q.place==='wall'&&!pv,have:go&&q.place==='pipe',pipe:go&&q.place==='pipe'&&q.have==='y',limit:go};
+ document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!show[e.dataset.show]);
+ document.querySelectorAll('[data-only=dc]').forEach(e=>e.hidden=ac);
+ if(ac&&q.place==='open'){$('place-open').checked=false;return draw()}
+ const top=$('top');top.className=o.status==='callus'?'stop':'';
+ let h='',m='';
+ if(o.status==='need'){const n=o.need[0];h=`<p class="big">${q.job?'Next':'Start with the job'}</p><p class="qty">${esc(n.ask)}</p>${o.breaker?`<p class="brk">${brkLine(o)}</p>`:''}`;
+  if(o.need.length>1)m+=`<h2>Then</h2><ul>${o.need.slice(1).map(x=>`<li>${esc(x.ask)}</li>`).join('')}</ul>`}
+ if(o.status==='callus'){h=`<p class="big">${o.manual?'Check the inverter manual':'Call us on this one'}</p><p class="qty">${esc(o.why)}</p>`;
+  m+=`<h2>${o.manual?'What to do':'What to do'}</h2><ul>${(o.manual?['The inverter manual names the cable and the fuse.','Stuck? Call <a href=tel:5742181973>574-218-1973</a> with the inverter model, the battery model and the feet.']:['Call <a href=tel:5742181973>574-218-1973</a>, Monday to Friday, 7 AM to 3 PM.','Or email what you have with the button below.']).map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+ if(o.status==='ok'){h=`${o.okIf?`<p class="qty warn">Check first: ${esc(o.okIf)}</p>`:''}<p class="big">${esc(o.title)}</p>${o.parts.map(x=>`<p class="qty">${esc(x)}</p>`).join('')}<p class="brk">${brkLine(o)}</p><p>Feet include 10% extra for the ends.</p>`;
+  m+=`<h2>Why it works</h2><ul>${o.checks.map(x=>`<li><span class="${x.ok?'ok':'bad'}">${tick(x.ok)}</span>${esc(x.t)}</li>`).join('')}</ul>`;
+  const rows=o.rows.filter(r=>r.d<25),mx=Math.max(o.c.limit*1.6,...rows.map(r=>r.d)),i=rows.findIndex(r=>r.s===o.pick.hot);
+  m+=`<h2>Voltage lost by wire size</h2>${rows.slice(Math.max(0,i-3),i+3).map(r=>`<div class="bar${r.s===o.pick.hot?' on':''}"><span>${WIRE.lab(r.s)}</span><i><b style="width:${Math.max(1,r.d/mx*100).toFixed(1)}%"></b></i><span>${WIRE.r1(r.d)}%</span></div>`).join('')}`;
+  if(o.altTitle)m+=`<h2>Other choice</h2><p>${esc(o.altTitle)} also works. It drops ${WIRE.r1(o.alt.drop)}%${o.alt.need&&!o.pipe?' and needs '+o.alt.need+' inch pipe':''}.</p>`;
+  if(o.pick.other)m+=`<p>Same size, also works: ${esc(WIRE.plain(o.pick.other))}.</p>`;
+  m+=`<h2>Good to know</h2><ul>${o.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+ m+=`<div class="acts"><a class="mail" id="mail" href="mailto:derek@fantastech.org">Email this list to us</a><button type="button" id="copy">Copy the list</button><span id="sent" role="status"></span></div><textarea id="raw" hidden readonly rows="9" style="width:100%;margin-top:10px" aria-label="Note to copy"></textarea><p class="foot">For qualified installers. Sizes come from the national code tables, 2020 and newer. The equipment label, the manual and your local code come first. Never put in a bigger breaker than shown here. Have a licensed electrician check it before power goes on. If anything does not match, stop and call: <a href="tel:5742181973">574-218-1973</a>.</p>`;
+ if(h!==last){top.innerHTML=h;last=h}
+ $('pic').hidden=o.status==='callus';$('pic').innerHTML=o.status==='ok'?(o.pick.area?pipe(o):cable(o.pick,o.c)):blank;
+ if(m!==lastM){$('more').innerHTML=m;lastM=m}
+ $('sent').textContent='';$('raw').hidden=true;
+ $('mail').href='mailto:derek@fantastech.org?subject='+encodeURIComponent('Wire list'+($('town').value?' - '+$('town').value:''))+'&body='+encodeURIComponent(note(q,o));
+ $('copy').onclick=async()=>{const t=note(q,o);try{await navigator.clipboard.writeText(t);$('sent').textContent='Copied.'}catch(e){const r=$('raw');r.hidden=false;r.value=t;r.focus();r.select();$('sent').textContent='Press Ctrl and C to copy.'}};
+}
+f.addEventListener('input',draw);f.addEventListener('change',draw);f.addEventListener('submit',e=>e.preventDefault());
+$('clear').onclick=()=>{f.reset();draw();scrollTo(0,0);$('who').focus()};
+draw();
+}
+</script>
+</body>
+</html>

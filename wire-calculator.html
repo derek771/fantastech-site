@@ -13,71 +13,97 @@
 <link rel="apple-touch-icon" href="/img/wire-calculator-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#ffffff;--ink:#1b1a18;--soft:#5b5650;--line:#cfc8bf;--field:#ffffff;--cu:#12161c;--cu2:#da0026;--on:#fdebee;--bench:#dbe2e6;--ok:#1d6b3a;--bad:#a3191f}
+:root{color-scheme:light;--bg:#f3f4f6;--card:#fff;--ink:#12161c;--soft:#555e6b;--line:#e2e5ea;--line2:#b9c0ca;--red:#da0026;--pick:#12161c;--onpick:#fff;--tint:#f3f4f6;--ok:#137a48;--okbg:#e3f4ea;--bad:#b0001f;--badbg:#fde8eb;--top:#12161c;--stop:#c00022;--lift:0 1px 2px rgba(18,22,28,.06),0 10px 30px rgba(18,22,28,.07)}
+
+header img{display:block}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
-h1,h2,legend,.big{font-family:Archivo,Arial,sans-serif;font-weight:700;line-height:1.08}
-header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px) 14px;border-bottom:3px solid var(--cu)}
-h1{font-size:clamp(24px,3.6vw,34px);margin:0;flex:1 1 260px}
-header img{display:block;height:52px;width:auto}
-header{justify-content:flex-start}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,legend,.big{font-weight:700;letter-spacing:-.022em;line-height:1.12}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--card);border-bottom:1px solid var(--line);padding:12px max(24px,calc(50vw - 640px))}
+header img{height:46px;width:auto}
+h1{font-size:clamp(21px,2.6vw,27px);margin:0;flex:1 1 220px}
 .hd{display:flex;flex-wrap:wrap;gap:10px}
-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);max-width:1240px;margin:auto}
-form{padding:8px max(3vw,16px) 40px max(4vw,16px)}
-fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:18px 0}
-legend{font-size:23px;padding:0;float:left;width:100%;margin-bottom:4px}legend+*{clear:both}
-.tip{color:var(--soft);font-size:15px;margin:0 0 10px;max-width:62ch}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{position:relative;display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--field);cursor:pointer;font-weight:600;line-height:1.2}
-.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.opts label:has(:checked){background:var(--on);border-color:var(--cu2);box-shadow:inset 0 0 0 1px var(--cu2)}
-.opts label:has(:focus-visible),button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cu2);outline-offset:2px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;max-width:1328px;margin:auto;padding:24px}
+form{display:grid;gap:14px;align-content:start}
+fieldset{border:0;margin:0;padding:20px 22px 22px;background:var(--card);border-radius:18px;box-shadow:var(--lift);animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+legend{font-size:20px;padding:0;float:left;width:100%;margin-bottom:12px}legend+*{clear:both}
+.tip{color:var(--soft);font-size:15px;margin:-6px 0 14px;max-width:64ch}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opts label{position:relative;display:block;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;gap:10px;height:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line2);border-radius:14px;background:var(--card);font-weight:600;font-size:15.5px;line-height:1.25;transition:background-color .15s,border-color .15s,color .15s}
+.opts svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.opts label:hover span{border-color:var(--ink)}
+.opts input:checked+span{background:var(--pick);border-color:var(--pick);color:var(--onpick)}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles label:nth-child(n+13){grid-column:span 2}
+.tiles span{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:104px;padding:14px}
+.tiles svg{width:30px;height:30px}
+.opts input:focus-visible+span,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#top a:focus-visible,#peek:focus-visible{outline-color:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end}
 .row label{display:block;font-weight:600;font-size:15px}
-input[type=text],input[type=tel],input[type=number],select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;font:400 16px Archivo,Arial,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:6px}
-button{min-height:44px;padding:8px 18px;border:1.5px solid var(--cu2);border-radius:6px;background:none;color:var(--ink);font:600 16px Archivo,Arial,sans-serif;cursor:pointer}
-#ans{align-self:start;position:sticky;top:0;max-height:100vh;overflow:auto;border-left:1px solid var(--line)}
-#top{background:var(--cu);color:#fff;padding:22px 24px 20px}
-#top.stop{background:#b0001f}
-#top p{margin:6px 0 0;max-width:60ch}
-.big{font-size:clamp(25px,3.3vw,34px);margin:0}
-.qty{font-size:20px;font-weight:600}
-#top .brk{display:inline-block;background:#fff;color:#1b1a18;font-weight:600;font-size:18px;border-radius:6px;padding:6px 12px;margin-top:12px}
+input[type=text],input[type=tel],input[type=number],select,textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;font:400 16px Archivo,Arial,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line2);border-radius:12px}
+button,.mail{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);font:600 16px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .15s,background-color .15s}
+button:hover{border-color:var(--ink)}
+.pri,#app{background:#da0026;border-color:#da0026;color:#fff}.pri:hover,#app:hover{background:#b0001f;border-color:#b0001f}
+#ans{align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;background:var(--card);border-radius:22px;box-shadow:var(--lift);scrollbar-width:thin}
+#top{background:var(--top);color:#fff;padding:26px 28px}
+#top.stop{background:var(--stop)}
+#top p{margin:10px 0 0;max-width:60ch}#top p:first-child{margin-top:0}
+.big{font-size:clamp(28px,3vw,38px)}
+.qty{font-size:19px;font-weight:600;line-height:1.35}
+#top .part,#top .brk{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 16px;font-size:18px;font-weight:600;line-height:1.25;background:rgba(255,255,255,.1)}
+#top .big+.part{margin-top:18px}
+#top .brk{background:#fff;color:#12161c}
+#top .part svg,#top .brk svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#top .sm{color:#cdd3dc;font-size:15px}
 #top a{color:#fff;font-weight:600}
-#top .warn{background:#fff;color:#7a1016;border-radius:6px;padding:8px 12px;margin-top:12px}
-#pic{background:var(--bench);color:#1b1a18;padding:14px 18px 10px}
-#pic svg{display:block;width:100%;height:auto;max-height:210px}
-#pic p{margin:4px 0 0;font-size:14px;color:#33383b}
-#more{padding:16px 24px 28px}
-#more h2{font-size:22px;margin:20px 0 6px}#more h2:first-child{margin-top:0}
-#more ul{list-style:none;margin:0;padding:0}
-#more li{padding:7px 0;position:relative;border-bottom:1px solid var(--line)}
-#more li:has(svg){padding-left:26px}#more li svg{position:absolute;left:0;top:11px}
-.ok{color:var(--ok)}.bad{color:var(--bad)}
-.bar{display:grid;grid-template-columns:92px 1fr 58px;gap:10px;align-items:center;font-size:15px;padding:3px 0}
-.bar i{display:block;height:14px;background:var(--line);border-radius:2px;position:relative}
-.bar i b{position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:2px}
-.bar.on{font-weight:600}.bar.on b{background:var(--cu2)}
+#top .warn{background:#fff;color:#a0001c;border-radius:14px;padding:14px 16px;font-size:17px;margin-bottom:18px}
+#pic{background:linear-gradient(#eceff3,#d5dae2);color:#12161c}
+#pic svg{display:block;width:100%;height:auto}
+#pic p{margin:0;padding:0 28px 16px;font-size:14px;color:#3d4550}
+#more{padding:24px 28px 28px}
+#more h2{font-size:19px;margin:28px 0 10px}#more h2:first-child{margin-top:0}
+#more p{margin:8px 0}
+#more ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#more li{position:relative;padding-left:18px}
+#more li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+#more .why li{padding-left:36px}#more .why li::before{display:none}
+.ok,.bad{position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%}
+.ok{color:var(--ok);background:var(--okbg)}.bad{color:var(--bad);background:var(--badbg)}
+.bar{display:grid;grid-template-columns:82px 1fr 52px;gap:12px;align-items:center;font-size:15px;padding:5px 0;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:12px;background:var(--tint);border-radius:9px;position:relative}
+.bar i b{position:absolute;inset:0 auto 0 0;background:#97a0ad;border-radius:9px}
+.bar i u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar.on{font-weight:700}.bar.on b{background:var(--ok)}
 .bar span:last-child{text-align:right}
-.say{border:1.5px solid var(--cu2);border-radius:6px;padding:12px 14px;margin:0}
-.mail{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:6px;background:var(--cu2);color:#fff;font-weight:600;text-decoration:none}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#more .cap{color:var(--soft);font-size:14px;margin:6px 0 0}
+#more .say{background:var(--tint);border-radius:16px;padding:16px 18px;margin:0;font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 #sent{align-self:center;color:var(--ok);font-weight:600}
 #more .foot{color:var(--soft);font-size:14px;margin:18px 0 0}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#ans{position:static;max-height:none;border-left:0;border-top:3px solid var(--cu)}}
+#peek{display:none}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}header{padding:10px 16px}header img{height:40px}#ans{position:static;max-height:none;scroll-margin-top:12px}fieldset{padding:18px 16px}#top,#more{padding-left:20px;padding-right:20px}#pic p{padding-left:20px;padding-right:20px}
+#peek{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;z-index:5;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:16px;background:#12161c;color:#fff;font-weight:600;line-height:1.25;text-decoration:none;box-shadow:0 10px 30px rgba(18,22,28,.35)}
+#peek.stop{background:var(--stop)}#peek b{flex:none;background:#fff;color:#12161c;border-radius:10px;padding:8px 12px;font-size:15px}}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles label:nth-child(n+13){grid-column:auto}.tiles span{min-height:92px}.opts:not(.tiles) label:nth-child(3):last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{header button,.acts,#peek,form{display:none!important}main{display:block}#ans{position:static;max-height:none;box-shadow:none}}
 </style>
 </head>
 <body>
-<header><a href="/dealers.html" aria-label="Fantastech Energy dealers"><img src="/img/logo-bar.png" width="559" height="226" alt="Fantastech Energy Solutions"></a><h1>Wire and breaker calculator</h1><button type="button" id="clear">Start over</button></header>
+<header><a href="/dealers.html" aria-label="Fantastech Energy dealers"><img src="/img/logo-bar.png" width="114" height="46" alt="Fantastech Energy Solutions"></a><h1>Wire and breaker calculator</h1><button type="button" id="clear">Start over</button></header>
 <main>
 <form id="f" autocomplete="off">
 <fieldset><legend>Your job</legend>
 <div class="row"><label>Company<input type="text" id="who" autocomplete="organization"></label><label>Phone<input type="tel" id="phone" autocomplete="tel"></label><label>Job name<input type="text" id="town"></label></div></fieldset>
 
 <fieldset><legend>Where is the job?</legend>
-<div class="opts"><label><input type="radio" name="job" id="job-home" value="home">House, farm or home shop</label><label><input type="radio" name="job" id="job-biz" value="biz">Business or commercial</label></div></fieldset>
+<div class="opts"><label><input type="radio" name="job" id="job-home" value="home"><span>House, farm or home shop</span></label><label><input type="radio" name="job" id="job-biz" value="biz"><span>Business or commercial</span></label></div></fieldset>
 
 <fieldset data-show="biz" hidden><legend>What do you know so far?</legend>
 <p class="tip">Fill in what you have, then email it to us or call 574-218-1973.</p>
@@ -85,28 +111,28 @@ button{min-height:44px;padding:8px 18px;border:1.5px solid var(--cu2);border-rad
 
 <fieldset data-show="power" hidden><legend>What kind of power is it?</legend>
 <p class="tip">AC runs normal plugs, lights and appliances. It comes from an inverter, a generator or the power company. DC comes straight off a battery or solar panels, before the inverter.</p>
-<div class="opts"><label><input type="radio" name="power" id="power-ac" value="ac">AC, after the inverter</label><label><input type="radio" name="power" id="power-dcb" value="dcb">DC, from batteries</label><label><input type="radio" name="power" id="power-dcs" value="dcs">DC, from solar panels</label></div></fieldset>
+<div class="opts"><label><input type="radio" name="power" id="power-ac" value="ac"><span>AC, after the inverter</span></label><label><input type="radio" name="power" id="power-dcb" value="dcb"><span>DC, from batteries</span></label><label><input type="radio" name="power" id="power-dcs" value="dcs"><span>DC, from solar panels</span></label></div></fieldset>
 
 <fieldset data-show="feeds" hidden><legend>What does the wire feed?</legend>
-<div class="opts"><label><input type="radio" name="feeds" id="feeds-panel" value="panel">Breaker panel in a shop, barn or addition</label><label><input type="radio" name="feeds" id="feeds-house" value="house">A whole house, every circuit in it</label><label><input type="radio" name="feeds" id="feeds-plugs" value="plugs">Lights and plugs</label><label><input type="radio" name="feeds" id="feeds-range" value="range">Electric range</label><label><input type="radio" name="feeds" id="feeds-dryer" value="dryer">Electric dryer</label><label><input type="radio" name="feeds" id="feeds-heater" value="heater">Water heater</label><label><input type="radio" name="feeds" id="feeds-pump" value="pump">Well pump</label><label><input type="radio" name="feeds" id="feeds-welder" value="welder">Welder</label><label><input type="radio" name="feeds" id="feeds-gen" value="gen">Generator, to the house or inverter</label><label><input type="radio" name="feeds" id="feeds-rv30" value="rv30">Camper, 30 amp plug</label><label><input type="radio" name="feeds" id="feeds-rv50" value="rv50">Camper, 50 amp plug</label><label><input type="radio" name="feeds" id="feeds-tub" value="tub">Hot tub or pool</label><label><input type="radio" name="feeds" id="feeds-meter" value="meter">Straight from the meter, no breaker ahead of it</label><label><input type="radio" name="feeds" id="feeds-other" value="other">Something else</label></div></fieldset>
+<div class="opts tiles"><label><input type="radio" name="feeds" id="feeds-panel" value="panel"><span>Breaker panel in a shop, barn or addition</span></label><label><input type="radio" name="feeds" id="feeds-house" value="house"><span>A whole house, every circuit in it</span></label><label><input type="radio" name="feeds" id="feeds-plugs" value="plugs"><span>Lights and plugs</span></label><label><input type="radio" name="feeds" id="feeds-range" value="range"><span>Electric range</span></label><label><input type="radio" name="feeds" id="feeds-dryer" value="dryer"><span>Electric dryer</span></label><label><input type="radio" name="feeds" id="feeds-heater" value="heater"><span>Water heater</span></label><label><input type="radio" name="feeds" id="feeds-pump" value="pump"><span>Well pump</span></label><label><input type="radio" name="feeds" id="feeds-welder" value="welder"><span>Welder</span></label><label><input type="radio" name="feeds" id="feeds-gen" value="gen"><span>Generator, to the house or inverter</span></label><label><input type="radio" name="feeds" id="feeds-rv30" value="rv30"><span>Camper, 30 amp plug</span></label><label><input type="radio" name="feeds" id="feeds-rv50" value="rv50"><span>Camper, 50 amp plug</span></label><label><input type="radio" name="feeds" id="feeds-tub" value="tub"><span>Hot tub or pool</span></label><label><input type="radio" name="feeds" id="feeds-meter" value="meter"><span>Straight from the meter, no breaker ahead of it</span></label><label><input type="radio" name="feeds" id="feeds-other" value="other"><span>Something else</span></label></div></fieldset>
 
 <fieldset data-show="box" hidden><legend>Is this wire past the pump control box?</legend>
 <p class="tip">Some well pumps have a gray control box on the wall. Yes only when this wire runs from that box to the pump.</p>
-<div class="opts"><label><input type="radio" name="box" id="box-n" value="n">No box, or before the box</label><label><input type="radio" name="box" id="box-y" value="y">Yes, box to pump</label></div></fieldset>
+<div class="opts"><label><input type="radio" name="box" id="box-n" value="n"><span>No box, or before the box</span></label><label><input type="radio" name="box" id="box-y" value="y"><span>Yes, box to pump</span></label></div></fieldset>
 
 <fieldset data-show="volts" hidden><legend>What volts?</legend>
 <p class="tip">One slot in the breaker box is 120 V. A double breaker is 240 V. 110 and 220 are the same thing.</p>
-<div class="opts"><label><input type="radio" name="volts" id="volts-120" value="120">120 V</label><label><input type="radio" name="volts" id="volts-240" value="240">240 V</label><label><input type="radio" name="volts" id="volts-big" value="big">208, 277, 480 V or 3-phase</label></div></fieldset>
+<div class="opts"><label><input type="radio" name="volts" id="volts-120" value="120"><span>120 V</span></label><label><input type="radio" name="volts" id="volts-240" value="240"><span>240 V</span></label><label><input type="radio" name="volts" id="volts-big" value="big"><span>208, 277, 480 V or 3-phase</span></label></div></fieldset>
 
 <fieldset data-show="neutral" hidden><legend>Does it need 120 V too?</legend>
 <p class="tip">Yes when anything on it plugs into a normal outlet or has a light or clock.</p>
-<div class="opts"><label><input type="radio" name="neutral" id="neutral-y" value="y">Yes, 120 and 240 V</label><label><input type="radio" name="neutral" id="neutral-n" value="n">No, only 240 V</label></div></fieldset>
+<div class="opts"><label><input type="radio" name="neutral" id="neutral-y" value="y"><span>Yes, 120 and 240 V</span></label><label><input type="radio" name="neutral" id="neutral-n" value="n"><span>No, only 240 V</span></label></div></fieldset>
 
 <fieldset data-show="dcuse" hidden><legend>What does the battery wire feed?</legend>
-<div class="opts"><label><input type="radio" name="dcuse" id="dcuse-inv" value="inv">The inverter</label><label><input type="radio" name="dcuse" id="dcuse-load" value="load">Lights, freezer, pump or other DC load</label></div></fieldset>
+<div class="opts"><label><input type="radio" name="dcuse" id="dcuse-inv" value="inv"><span>The inverter</span></label><label><input type="radio" name="dcuse" id="dcuse-load" value="load"><span>Lights, freezer, pump or other DC load</span></label></div></fieldset>
 
 <fieldset data-show="dcv" hidden><legend>What battery volts?</legend>
-<div class="opts"><label><input type="radio" name="dcv" id="dcv-12" value="12">12 V</label><label><input type="radio" name="dcv" id="dcv-24" value="24">24 V</label><label><input type="radio" name="dcv" id="dcv-48" value="48">48 V</label></div></fieldset>
+<div class="opts"><label><input type="radio" name="dcv" id="dcv-12" value="12"><span>12 V</span></label><label><input type="radio" name="dcv" id="dcv-24" value="24"><span>24 V</span></label><label><input type="radio" name="dcv" id="dcv-48" value="48"><span>48 V</span></label></div></fieldset>
 
 <fieldset data-show="pv" hidden><legend>How are the panels hooked up?</legend>
 <p class="tip">A string is panels plugged one into the next. The numbers start on our 620 W Boviet. For another panel, type the numbers off its label.</p>
@@ -124,13 +150,13 @@ button{min-height:44px;padding:8px 18px;border:1.5px solid var(--cu2);border-rad
 <div class="row"><label>Feet<input type="number" id="ft" min="1" max="5000" inputmode="numeric"></label></div></fieldset>
 
 <fieldset data-show="place" hidden><legend>Where will it run?</legend>
-<div class="opts"><label><input type="radio" name="place" id="place-bury" value="bury">Straight in the ground, no pipe</label><label><input type="radio" name="place" id="place-wall" value="wall">Inside walls</label><label><input type="radio" name="place" id="place-pipe" value="pipe">In conduit (pipe)</label><label data-only="dc"><input type="radio" name="place" id="place-open" value="open">Open: battery room or solar rack</label><label><input type="radio" name="place" id="place-other" value="other">In the air or something else</label></div></fieldset>
+<div class="opts tiles"><label><input type="radio" name="place" id="place-bury" value="bury"><span>Straight in the ground, no pipe</span></label><label><input type="radio" name="place" id="place-wall" value="wall"><span>Inside walls</span></label><label><input type="radio" name="place" id="place-pipe" value="pipe"><span>In conduit (pipe)</span></label><label data-only="dc"><input type="radio" name="place" id="place-open" value="open"><span>Open: battery room or solar rack</span></label><label><input type="radio" name="place" id="place-other" value="other"><span>In the air or something else</span></label></div></fieldset>
 
 <fieldset data-show="damp" hidden><legend>Are the walls dry?</legend>
-<div class="opts"><label><input type="radio" name="damp" id="damp-n" value="n">Dry</label><label><input type="radio" name="damp" id="damp-y" value="y">Damp, or a barn with animals</label></div></fieldset>
+<div class="opts"><label><input type="radio" name="damp" id="damp-n" value="n"><span>Dry</span></label><label><input type="radio" name="damp" id="damp-y" value="y"><span>Damp, or a barn with animals</span></label></div></fieldset>
 
 <fieldset data-show="have" hidden><legend>Is the pipe in already?</legend>
-<div class="opts"><label><input type="radio" name="have" id="have-y" value="y">Yes</label><label><input type="radio" name="have" id="have-n" value="n">Not yet</label></div></fieldset>
+<div class="opts"><label><input type="radio" name="have" id="have-y" value="y"><span>Yes</span></label><label><input type="radio" name="have" id="have-n" value="n"><span>Not yet</span></label></div></fieldset>
 
 <fieldset data-show="pipe" hidden><legend>What pipe is it?</legend>
 <div class="row"><label>Pipe size (inside)<select id="psize"><option value="">Pick a size</option><option>1/2</option><option>3/4</option><option>1</option><option>1-1/4</option><option>1-1/2</option><option>2</option><option>2-1/2</option><option>3</option><option>3-1/2</option><option>4</option></select></label>
@@ -148,6 +174,7 @@ button{min-height:44px;padding:8px 18px;border:1.5px solid var(--cu2);border-rad
 <div id="more"></div>
 </section>
 </main>
+<a id="peek" href="#ans" hidden><span></span><b>See it</b></a>
 
 <script id="engine">
 /* Wire, breaker and fuse sizes from the national code tables. */
@@ -484,29 +511,43 @@ var WIRE = (function () {
 <script>
 {
 const $=i=>document.getElementById(i),f=$('f'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ICON={'job-home':'M3 11l9-8 9 8M5.5 9V21h13V9M10 21v-6h4v6','job-biz':'M4 21V4h10v17M14 9h6v12M2 21h20M7.5 8h3M7.5 12h3M7.5 16h3','power-ac':'M2 12c2.5-9 7.5-9 10 0s7.5 9 10 0','power-dcb':'M3 7.5h18v12H3zM7 7.5V5M17 7.5V5M6.5 13.5h4M13.5 13.5h4M15.5 11.5v4','power-dcs':'M5.5 4h13l3 13h-19zM12 4v13M4 10.5h16M12 17v4M8 21h8',
+ 'feeds-panel':'M5 2.5h14v19H5zM12 6v12M8 8h1.5M8 12h1.5M8 16h1.5M14.5 8H16M14.5 12H16M14.5 16H16','feeds-house':'M3 11l9-8 9 8M5.5 9V21h13V9M10 21v-6h4v6','feeds-plugs':'M9 18h6M10 21.5h4M9 18c0-2.5-3.5-4-3.5-8.5a6.5 6.5 0 0113 0c0 4.5-3.5 6-3.5 8.5','feeds-range':'M4 3h16v18H4zM4 8.5h16M7.5 5.8h1M11.5 5.8h1M15.5 5.8h1M7.5 12h9v5.5h-9z','feeds-dryer':'M4 2.5h16v19H4zM7 5.8h4M16 5.8h1M12 9a4.8 4.8 0 100 9.6A4.8 4.8 0 0012 9z','feeds-heater':'M7 6a5 3.5 0 0110 0v13H7zM9 19v2.5M15 19v2.5M12 8.5c1.8 2 2.4 3 2.4 4.3a2.4 2.4 0 01-4.8 0c0-1.3.6-2.3 2.4-4.3z','feeds-pump':'M12 2.5c4 5 6.3 8.2 6.3 11.7a6.3 6.3 0 01-12.6 0C5.7 10.7 8 7.5 12 2.5zM9 14.5a3 3 0 003 3','feeds-welder':'M5 3.5h14v8.5c0 5-3 8-7 9.5-4-1.5-7-4.5-7-9.5zM8 7.5h8v4H8z','feeds-gen':'M2.5 8h19v11h-19zM6 8V4.5h12V8M12.5 10l-2.5 4h4l-2.5 3.5M5.5 19v2M18.5 19v2','feeds-rv30':'M5 17.5H2.5V7.5a2 2 0 012-2H16l5.5 7v5H19M9 17.5h6M5.5 9h6v3.5h-6zM7 15.5a2 2 0 100 4 2 2 0 000-4zM17 15.5a2 2 0 100 4 2 2 0 000-4z','feeds-tub':'M2.5 12h19v3a5 5 0 01-5 5h-9a5 5 0 01-5-5zM8 9c-1.2-1.7 1.2-2.7 0-4.5M12 9c-1.2-1.7 1.2-2.7 0-4.5M16 9c-1.2-1.7 1.2-2.7 0-4.5','feeds-meter':'M12 2.5a7.5 7.5 0 100 15 7.5 7.5 0 000-15zM12 10l3-3M8 16.5v5h8v-5','feeds-other':'M5 11a1 1 0 100 2 1 1 0 000-2zM12 11a1 1 0 100 2 1 1 0 000-2zM19 11a1 1 0 100 2 1 1 0 000-2z',
+ 'place-bury':'M2 7h20M5 7l-1.5 3M10 7l-1.5 3M15 7l-1.5 3M20 7l-1.5 3M2 15h20M2 18.5h20','place-wall':'M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 9.7v4.6M9 14.3V19','place-pipe':'M6 7c-1.7 0-3 2.2-3 5s1.3 5 3 5 3-2.2 3-5-1.3-5-3-5zM6 7h12.5c1.5 0 2.5 2.2 2.5 5s-1 5-2.5 5H6','place-open':'M4 10a2 2 0 100 4 2 2 0 000-4zM20 10a2 2 0 100 4 2 2 0 000-4zM6 12c3 6 9-6 12 0','place-other':'M12 3v18M6 7h12M2 12c2.5 0 4-2 4.5-5M22 12c-2.5 0-4-2-4.5-5',
+ coil:'M12 3.5a8.5 8.5 0 100 17 8.5 8.5 0 000-17zM12 8a4 4 0 100 8 4 4 0 000-8zM12 20.5h9',brk:'M7 2.5h10v19H7zM10 7.5h4v6h-4zM12 9v2'};
+ICON['feeds-rv50']=ICON['feeds-rv30'];
+const pic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+f.querySelectorAll('.opts input').forEach(e=>{if(ICON[e.id])e.nextElementSibling.insertAdjacentHTML('afterbegin',pic(e.id))});
 const val=n=>(f.querySelector(`[name=${n}]:checked`)||{}).value||'';
 const read=()=>({job:val('job'),power:val('power'),volts:val('volts'),neutral:val('neutral'),feeds:val('feeds'),box:val('box'),dcuse:val('dcuse'),dcv:val('dcv'),place:val('place'),damp:val('damp'),have:val('have'),
  breaker:$('breaker').value,amps:$('amps').value,watts:$('watts').value,ft:$('ft').value,psize:$('psize').value,ptype:$('ptype').value,pfull:$('pfull').value,limit:$('limit').value,
  pvn:$('pv-n').value,pvs:$('pv-s').value,pvtied:$('pv-tied').value,vmp:$('pv-vmp').value,imp:$('pv-imp').value,isc:$('pv-isc').value});
-const tick=ok=>`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="${ok?'M2 9l4 4 8-10':'M3 3l10 10M13 3L3 13'}" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
-const CU='#b8693a',AL='#b9bec2',COL={k:'#1d1d1f',r:'#c4232b',w:'#f6f4ef',g:'#2c8a4b'};
+const tick=ok=>`<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="${ok?'M2 9l4 4 8-10':'M3 3l10 10M13 3L3 13'}" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
+const CU='#c9743d',AL='#c3c9cf',COL={k:'#24282e',r:'#d11f33',w:'#f7f6f2',g:'#2c8a4b',y:'#24282e'};
 const brkLine=o=>esc(o.breaker[0].toUpperCase()+o.breaker.slice(1));
 const thick=s=>12+WIRE.IX[s]*1.7;
 
+const DEFS='<defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".22" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>';
+// one round piece, lit from above, with its cut end showing on the right
+const rod=(x,y,w,h,fill,end)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#sh)"/><ellipse cx="${x+w}" cy="${y+h/2}" rx="${(h*.17).toFixed(1)}" ry="${h/2}" fill="${end}" stroke="#12161c" stroke-opacity=".28" stroke-width=".8"/>`;
 function cable(p,c){
- const jac=p.fam==='NM'?{14:'#f6f4ef',12:'#f3cf2f',10:'#ef7d1a'}[p.hot]||'#2a2a2c':p.fam==='UF'||p.fam==='SER'?'#8f979c':null,tip=p.metal==='al'?AL:CU;
+ const jac=p.fam==='NM'?{14:'#f7f6f2',12:'#f6cf26',10:'#f07f1c'}[p.hot]||'#2b2f36':p.fam==='UF'||p.fam==='SER'?'#8f98a1':null,tip=p.metal==='al'?AL:CU,tipEnd=p.metal==='al'?'#e6eaed':'#eba677';
  let w=[];
  if(p.fam==='URD')w=[...Array(p.n)].map(()=>['k',p.hot]).concat([['y',p.gw]]);
  else if(p.fam==='BATT'||p.fam==='PV')w=[['r',p.hot],['k',p.hot]];
  else w=[['k',p.hot],...(p.n===3?[['r',p.hot]]:[]),['w',p.hot],['b',p.g]];
- const hs=w.map(x=>x[0]==='b'?Math.max(6,thick(x[1])*.5):thick(x[1])),gap=7,H=hs.reduce((a,b)=>a+b+gap,-gap),y0=(150-H)/2;let y=y0,s='';
- w.forEach((x,i)=>{const h=hs[i],m=y+h/2,open=!jac;
-  if(x[0]==='b')s+=`<rect x="${open?20:300}" y="${y}" width="${open?590:300}" height="${h}" rx="2" fill="${tip}"/>`;
-  else{s+=`<rect x="${open?20:300}" y="${m-h*.32}" width="${open?590:300}" height="${h*.64}" rx="2" fill="${tip}"/><rect x="${open?20:300}" y="${y}" width="${open?500:210}" height="${h}" fill="${COL[x[0]]||COL.k}" stroke="#1d1d1f" stroke-width="1"/><rect x="${open?20:300}" y="${y+h*.16}" width="${open?500:210}" height="${h*.16}" fill="#fff" opacity=".22"/>`;
-   if(x[0]==='y')s+=`<rect x="20" y="${m-2}" width="500" height="4" fill="#f3cf2f"/>`}
+ const hs=w.map(x=>x[0]==='b'?Math.max(7,thick(x[1])*.5):thick(x[1])),gap=8,H=hs.reduce((a,b)=>a+b+gap,-gap),y0=(170-H)/2,x0=jac?330:-10;let y=y0,s=`<rect x="-10" y="${y0+H+(jac?18:7)}" width="${jac?346:600}" height="8" rx="4" fill="#12161c" opacity=".12"/>`;
+ const shadow=s;s='';
+ w.forEach((x,i)=>{const h=hs[i],m=y+h/2;
+  if(x[0]==='b')s+=rod(x0,y,596-x0,h,tip,tipEnd);
+  else{s+=rod(x0,m-h*.31,596-x0,h*.62,tip,tipEnd)+rod(x0,y,(jac?512:506)-x0,h,COL[x[0]],x[0]==='w'?'#fff':x[0]==='r'?'#e8566a':'#4b525c')+`<ellipse cx="${jac?513:507}" cy="${m}" rx="${(h*.105).toFixed(1)}" ry="${(h*.31).toFixed(1)}" fill="${tip}"/>`;
+   if(x[0]==='y')s+=`<rect x="-10" y="${m-2.5}" width="516" height="5" fill="#f6cf26"/>`}
   y+=h+gap});
- if(jac){const dark=jac==='#2a2a2c';s+=`<rect x="10" y="${y0-12}" width="310" height="${H+24}" rx="12" fill="${jac}" stroke="#1d1d1f" stroke-width="1.5"/><rect x="14" y="${y0-4}" width="302" height="9" rx="4" fill="#fff" opacity=".25"/><text x="30" y="${75+7}" font-family="Archivo,Arial,sans-serif" font-size="25" font-weight="600" fill="${dark?'#fff':'#1d1d1f'}">${esc(p.name)} ${p.fam==='SER'?'AL':'W/G CU'} 600V</text>`}
- return `<svg viewBox="0 0 620 150" role="img" aria-label="Drawing of ${esc(WIRE.plain(p))}">${s}</svg><p>${p.fam==='URD'?'The striped wire is '+(p.gw===p.hot?'':'the small one, and is ')+(p.n>c.n?'not used here.':'the ground here.'):p.fam==='PV'||p.fam==='BATT'?'Red is positive, black is negative.':p.fam==='SER'?'Gray outer jacket, aluminum wires.':p.fam==='UF'?'Gray solid jacket, made to be buried.':'Jacket color goes by size: white 14, yellow 12, orange 10, black 8 and 6.'}</p>`;
+ const wires=s;s=shadow+(jac?'':wires);
+ if(jac){const dark=jac==='#2b2f36';s+=rod(-10,y0-14,340,H+28,jac,dark?'#474d57':p.fam==='NM'?'#fff':'#b4bbc2')+`<text x="26" y="92.5" font-family="Archivo,Arial,sans-serif" font-size="21" font-weight="700" fill="${dark?'#fff':'#12161c'}">${esc(p.name)} ${p.fam==='SER'?'AL':'W/G CU'} 600V</text>`;
+  // the wires come out of the cut end of the jacket
+  s+=wires}
+ return `<svg viewBox="0 0 620 170" role="img" aria-label="Drawing of ${esc(WIRE.plain(p))}">${DEFS}${s}</svg><p>${p.fam==='URD'?'The striped wire is '+(p.gw===p.hot?'':'the small one, and is ')+(p.n>c.n?'not used here.':'the ground here.'):p.fam==='PV'||p.fam==='BATT'?'Red is positive, black is negative.':p.fam==='SER'?'Gray outer jacket, aluminum wires.':p.fam==='UF'?'Gray solid jacket, made to be buried.':'Jacket color goes by size: white 14, yellow 12, orange 10, black 8 and 6.'}</p>`;
 }
 function pipe(o){
  const p=o.pick,c=o.c,pairs=c.pv?Math.round(o.order/(Math.ceil(Math.max(c.ft*1.1,c.ft+10)/5-1e-9)*5)):1,A=WIRE.T,ix=WIRE.IX,col=p.metal==='al'?8:7;
@@ -519,9 +560,9 @@ function pipe(o){
   for(let x=-R;x<=R;x+=2)for(let y=R;y>=-R;y-=2)if(Math.hypot(x,y)+r<=R+.5&&put.every(q=>Math.hypot(x-q.x,y-q.y)>=r+q.r-.6)&&(!b||y>b.y||(y===b.y&&Math.abs(x)<Math.abs(b.x))))b={x,y};
   if(b)put.push({x:b.x,y:b.y,r,cl})});
  const tip=p.metal==='al'?AL:CU,emt=o.pipe&&o.pipe.type==='emt';
- return `<svg viewBox="0 0 620 150" role="img" aria-label="End view of the ${esc(size)} inch pipe with the wires in it, drawn to scale"><circle cx="150" cy="75" r="${R+9}" fill="${emt?'#c3c9cd':'#7d868b'}"/><circle cx="150" cy="75" r="${R}" fill="#f7f8f8"/>${put.map(q=>`<circle cx="${150+q.x}" cy="${75+q.y}" r="${q.r.toFixed(1)}" fill="${COL[q.cl]}" stroke="#1d1d1f"/><circle cx="${150+q.x}" cy="${75+q.y}" r="${(q.r*.6).toFixed(1)}" fill="${tip}"/>`).join('')}<g font-family="Archivo,Arial,sans-serif" font-weight="600" fill="#1b1a18"><text x="260" y="62" font-size="34">${esc(size)} inch pipe</text><text x="260" y="98" font-size="24">${w.length} wires${o.pipe?', '+Math.round(p.fit.full)+'% full':', smallest that works'}</text></g></svg><p>End view, drawn to scale.</p>`;
+ return `<svg viewBox="0 -12 620 176" role="img" aria-label="End view of the ${esc(size)} inch pipe with the wires in it, drawn to scale">${DEFS}<ellipse cx="150" cy="150" rx="66" ry="6" fill="#12161c" opacity=".12"/><circle cx="150" cy="75" r="${R+9}" fill="${emt?'#c3c9cf':'#7d8791'}"/><circle cx="150" cy="75" r="${R+9}" fill="url(#sh)"/><circle cx="150" cy="75" r="${R}" fill="#fbfbfc"/>${put.map(q=>`<circle cx="${150+q.x}" cy="${75+q.y}" r="${q.r.toFixed(1)}" fill="${COL[q.cl]}" stroke="#12161c" stroke-opacity=".5"/><circle cx="${150+q.x}" cy="${75+q.y}" r="${(q.r*.6).toFixed(1)}" fill="${tip}"/>`).join('')}<g font-family="Archivo,Arial,sans-serif" fill="#12161c"><text x="262" y="70" font-size="32" font-weight="700" letter-spacing="-.6">${esc(size)} inch pipe</text><text x="262" y="101" font-size="20" font-weight="600">${w.length} wires${o.pipe?', '+Math.round(p.fit.full)+'% full':', smallest that works'}</text></g></svg><p>End view, drawn to scale.</p>`;
 }
-const blank=`<svg viewBox="0 0 620 150" role="img" aria-label="Drawing of an unmarked cable"><rect x="300" y="38" width="300" height="20" fill="${CU}"/><rect x="300" y="32" width="210" height="32" fill="#1d1d1f"/><rect x="300" y="66" width="300" height="12" fill="${CU}"/><rect x="300" y="92" width="300" height="20" fill="${CU}"/><rect x="300" y="86" width="210" height="32" fill="#f6f4ef" stroke="#1d1d1f"/><rect x="10" y="20" width="310" height="110" rx="12" fill="#f7f8f8" stroke="#1d1d1f" stroke-width="1.5" stroke-dasharray="7 6"/></svg><p>Your wire shows up here.</p>`;
+const blank=`<svg viewBox="0 0 620 170" role="img" aria-label="Drawing of an unmarked cable">${DEFS}<rect x="-10" y="140" width="346" height="8" rx="4" fill="#12161c" opacity=".12"/>${[[48,22,'#b9c0ca'],[82,10,0],[104,22,'#fff']].map(([y,h,f])=>f?rod(300,y+4,296,h-8,'#c9ced6','#e6e9ed')+rod(300,y,212,h,f,'#eef0f3'):rod(300,y,296,h,'#c9ced6','#e6e9ed')).join('')}${rod(-10,30,340,110,'#fbfbfc','#fff')}${[[48,22,'#b9c0ca'],[82,10,'#c9ced6'],[104,22,'#fff']].map(([y,h,f])=>`<rect x="329" y="${y}" width="24" height="${h}" fill="${f}"/><rect x="329" y="${y}" width="24" height="${h}" fill="url(#sh)"/>`).join('')}</svg><p>Your wire shows up here.</p>`;
 
 function note(q,o){
  const L=['WIRE LIST '+new Date().toLocaleString([], {dateStyle:'short',timeStyle:'short'}),'Company: '+($('who').value||'not given')+', '+($('phone').value||'no phone')];
@@ -545,29 +586,32 @@ function draw(){
  if(ac&&q.place==='open'){$('place-open').checked=false;return draw()}
  const top=$('top');top.className=o.status==='callus'?'stop':'';
  let h='',m='';
- if(o.status==='need'){const n=o.need[0];h=`<p class="big">${q.job?'Next':'Start with the job'}</p><p class="qty">${esc(n.ask)}</p>${o.breaker?`<p class="brk">${brkLine(o)}</p>`:''}`;
+ if(o.status==='need'){const n=o.need[0];h=`<p class="big">${q.job?'Next':'Start with the job'}</p><p class="qty">${esc(n.ask)}</p>${o.breaker?`<p class="brk">${pic('brk')}${brkLine(o)}</p>`:''}`;
   if(o.need.length>1)m+=`<h2>Then</h2><ul>${o.need.slice(1).map(x=>`<li>${esc(x.ask)}</li>`).join('')}</ul>`}
  if(o.status==='callus'){h=`<p class="big">${o.manual?'Check the inverter manual':'Call us on this one'}</p><p class="qty">${esc(o.why)}</p>`;
   m+=`<h2>${o.manual?'What to do':'What to do'}</h2><ul>${(o.manual?['The inverter manual names the cable and the fuse.','Stuck? Call <a href=tel:5742181973>574-218-1973</a> with the inverter model, the battery model and the feet.']:['Call <a href=tel:5742181973>574-218-1973</a>, Monday to Friday, 7 AM to 3 PM.','Or email what you have with the button below.']).map(x=>`<li>${x}</li>`).join('')}</ul>`;
 }
- if(o.status==='ok'){h=`${o.okIf?`<p class="qty warn">Check first: ${esc(o.okIf)}</p>`:''}<p class="big">${esc(o.title)}</p>${o.parts.map(x=>`<p class="qty">${esc(x)}</p>`).join('')}<p class="brk">${brkLine(o)}</p><p>Feet include 10% extra for the ends.</p>`;
-  m+=`<h2>Why it works</h2><ul>${o.checks.map(x=>`<li><span class="${x.ok?'ok':'bad'}">${tick(x.ok)}</span>${esc(x.t)}</li>`).join('')}</ul>`;
+ if(o.status==='ok'){h=`${o.okIf?`<p class="qty warn">Check first: ${esc(o.okIf)}</p>`:''}<p class="big">${esc(o.title)}</p>${o.parts.map(x=>`<p class="part">${pic('coil')}${esc(x)}</p>`).join('')}<p class="brk">${pic('brk')}${brkLine(o)}</p><p class="sm">Feet include 10% extra for the ends.</p>`;
+  m+=`<h2>Why it works</h2><ul class="why">${o.checks.map(x=>`<li><span class="${x.ok?'ok':'bad'}">${tick(x.ok)}</span>${esc(x.t)}</li>`).join('')}</ul>`;
   const rows=o.rows.filter(r=>r.d<25),mx=Math.max(o.c.limit*1.6,...rows.map(r=>r.d)),i=rows.findIndex(r=>r.s===o.pick.hot);
-  m+=`<h2>Voltage lost by wire size</h2>${rows.slice(Math.max(0,i-3),i+3).map(r=>`<div class="bar${r.s===o.pick.hot?' on':''}"><span>${WIRE.lab(r.s)}</span><i><b style="width:${Math.max(1,r.d/mx*100).toFixed(1)}%"></b></i><span>${WIRE.r1(r.d)}%</span></div>`).join('')}`;
+  m+=`<h2>Voltage lost by wire size</h2>${rows.slice(Math.max(0,i-3),i+3).map(r=>`<div class="bar${r.s===o.pick.hot?' on':''}"><span>${WIRE.lab(r.s)}</span><i><b style="width:${Math.max(1,r.d/mx*100).toFixed(1)}%"></b><u style="left:${(o.c.limit/mx*100).toFixed(1)}%"></u></i><span>${WIRE.r1(r.d)}%</span></div>`).join('')}<p class="cap">Past the black line is over the ${o.c.limit}% limit.</p>`;
   if(o.altTitle)m+=`<h2>Other choice</h2><p>${esc(o.altTitle)} also works. It drops ${WIRE.r1(o.alt.drop)}%${o.alt.need&&!o.pipe?' and needs '+o.alt.need+' inch pipe':''}.</p>`;
   if(o.pick.other)m+=`<p>Same size, also works: ${esc(WIRE.plain(o.pick.other))}.</p>`;
   m+=`<h2>Good to know</h2><ul>${o.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
- m+=`<div class="acts"><a class="mail" id="mail" href="mailto:derek@fantastech.org">Email this list to us</a><button type="button" id="copy">Copy the list</button><span id="sent" role="status"></span></div><textarea id="raw" hidden readonly rows="9" style="width:100%;margin-top:10px" aria-label="Note to copy"></textarea><p class="foot">For qualified installers. Sizes come from the national code tables, 2020 and newer. The equipment label, the manual and your local code come first. Never put in a bigger breaker than shown here. Have a licensed electrician check it before power goes on. If anything does not match, stop and call: <a href="tel:5742181973">574-218-1973</a>.</p>`;
+ m+=`<div class="acts"><a class="mail pri" id="mail" href="mailto:derek@fantastech.org">Email this list to us</a><button type="button" id="copy">Copy the list</button><span id="sent" role="status"></span></div><textarea id="raw" hidden readonly rows="9" style="width:100%;margin-top:10px" aria-label="Note to copy"></textarea><p class="foot">For qualified installers. Sizes come from the national code tables, 2020 and newer. The equipment label, the manual and your local code come first. Never put in a bigger breaker than shown here. Have a licensed electrician check it before power goes on. If anything does not match, stop and call: <a href="tel:5742181973">574-218-1973</a>.</p>`;
  if(h!==last){top.innerHTML=h;last=h}
  $('pic').hidden=o.status==='callus';$('pic').innerHTML=o.status==='ok'?(o.pick.area?pipe(o):cable(o.pick,o.c)):blank;
  if(m!==lastM){$('more').innerHTML=m;lastM=m}
  $('sent').textContent='';$('raw').hidden=true;
+ const pk=$('peek');pk.hidden=o.status==='need';pk.className=top.className;pk.firstChild.textContent=o.status==='ok'?o.title:top.querySelector('.big')?.textContent||'';
  $('mail').href='mailto:derek@fantastech.org?subject='+encodeURIComponent('Wire list'+($('town').value?' - '+$('town').value:''))+'&body='+encodeURIComponent(note(q,o));
  $('copy').onclick=async()=>{const t=note(q,o);try{await navigator.clipboard.writeText(t);$('sent').textContent='Copied.'}catch(e){const r=$('raw');r.hidden=false;r.value=t;r.focus();r.select();$('sent').textContent='Press Ctrl and C to copy.'}};
 }
 f.addEventListener('input',draw);f.addEventListener('change',draw);f.addEventListener('submit',e=>e.preventDefault());
 $('clear').onclick=()=>{f.reset();draw();scrollTo(0,0);$('who').focus()};
 draw();
+// phones: a bar at the bottom shows the answer until the answer itself is on the screen
+if('IntersectionObserver' in self)new IntersectionObserver(([e])=>{$('peek').style.visibility=e.isIntersecting?'hidden':'visible'},{rootMargin:'0px 0px -90px'}).observe($('ans'));
 }
 </script>
 </body>
